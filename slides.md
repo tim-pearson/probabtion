@@ -180,15 +180,38 @@ $$(\mathbb D_xE_x+\mathbb D_yE_y+\mathbb D_zE_z)|^{n}_{i,j,k}-\frac{\rho|^{n}_{i
 $$\partial_t\rho+\nabla\cdot\mathbf J=0$$
 - Hence the current deposition must be built to conserve charge (Esirkepov)
 
-## One field iteration
-1. $\mathbf B^{n-\frac12}\to\mathbf B^{n+\frac12}$ using $\mathbf E^{n}$
-2. $\mathbf E^{n}\to\mathbf E^{n+1}$ using $\mathbf B^{n+\frac12}$ and $\mathbf J^{n+\frac12}$
-
-
 # Slide 6
 
-## CFL condition
-
-# Slide 7
-
 ## Boris pusher
+
+## Lorentz force on the momentum
+$$\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}{m_\ell\gamma_\ell}\times\mathbf B\right]$$
+- Two effects: a **translation** (by $\mathbf E$) and a **rotation** (by $\mathbf B$)
+- They do not commute, so the order matters
+- Boris idea: half translation, full rotation, half translation
+- Input: $\boldsymbol p_\ell^{\,n-\frac12}$ and fields $\mathbf E^n,\mathbf B^n$ interpolated at $\boldsymbol r_\ell^{\,n}$
+
+
+![](./images/boris-pusher.jpg)
+## Step 1: first half electric kick
+$$\boldsymbol p_\ell^{\,n-}=\boldsymbol p_\ell^{\,n-\frac12}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n$$
+
+## Step 2: full magnetic rotation
+$$\boldsymbol p_\ell^{\,n+}=\boldsymbol p_\ell^{\,n-}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n+}+\boldsymbol p_\ell^{\,n-}}{2\,m_\ell\,\gamma_\ell^{\,n}}\times\mathbf B^n,\qquad \gamma_\ell^{\,n}=\sqrt{1+\left|\frac{\boldsymbol p_\ell^{\,n-}}{m_\ell c}\right|^2}$$
+- $\mathbf B$ does no work, so $|\boldsymbol p_\ell^{\,n+}|=|\boldsymbol p_\ell^{\,n-}|$ and $\gamma$ is unchanged by the rotation
+- The relation is **implicit**: the unknown $\boldsymbol p_\ell^{\,n+}$ appears on both sides
+- With a few extra algebraic steps it can be rewritten as an **explicit** update (two successive cross products, using two rotation vectors built from $\mathbf B^n$)
+- Result: a pure rotation of $\boldsymbol p_\ell^{\,n-}$, with no linear system to solve per particle
+
+## Step 3: second half electric kick
+$$\boldsymbol p_\ell^{\,n+\frac12}=\boldsymbol p_\ell^{\,n+}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n$$
+
+## Position update (leap-frog)
+$$(\mathbb D_t\boldsymbol r_\ell)|^{n+\frac12}=\frac{\boldsymbol p_\ell^{\,n+\frac12}}{m_\ell\,\gamma_\ell^{\,n+\frac12}},\qquad \gamma_\ell^{\,n+\frac12}=\sqrt{1+\left|\frac{\boldsymbol p_\ell^{\,n+\frac12}}{m_\ell c}\right|^2}$$
+$$\boldsymbol r_\ell^{\,n+1}=\boldsymbol r_\ell^{\,n}+\Delta t_{\rm sim}\,(\mathbb D_t\boldsymbol r_\ell)|^{n+\frac12}$$
+
+## Remarks
+- Second-order accurate, time-reversible, volume-preserving in phase space
+- Standard choice in PIC codes thanks to its low cost and good long-time behavior
+- Alternatives exist that behave better in some regimes, for example for relativistic drifts in crossed $\mathbf E$ and $\mathbf B$ (Vay 2008, Higuera-Cauchy, Zenitani-Kato 2020)
+- Some pushers add QED or radiation-reaction corrections for extreme fields
