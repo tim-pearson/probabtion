@@ -96,6 +96,12 @@ $$\mathbf E(\boldsymbol r_\ell)\approx\sum_{i,j,k}\mathbf E\big|_{i,j,k}\;\mathc
 $$\rho(\boldsymbol r,t)=\sum_\ell q_\ell\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell),\qquad \mathbf J(\boldsymbol r,t)=\sum_\ell\frac{q_\ell\boldsymbol p_\ell}{m_\ell\gamma_\ell}\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell)$$
 - Particle to mesh (deposition), evaluated at the same few cells
 - Same weights for gathering (mesh to particle) and deposition (particle to mesh) keep the scheme consistent
+- simple projection does not satisfy the continuity equation:
+
+$$
+\partial_{t} \rho+\nabla \cdot \mathbf{J}=0
+$$
+
 
 ## Slide 4
 
@@ -133,7 +139,51 @@ $$\left.(\mathbb D_t F)\right|^{n}\equiv\frac{F^{n+\frac12}-F^{n-\frac12}}{\Delt
 
 # Slide 5
 
-## Discretization of Maxwells Equations
+## Discretization of Maxwell's equations
+
+## Notation
+- $F|^{n}_{i,j,k}$: component of $F$ at cell $(i,j,k)$ and step $n$ (indices may be integer or half-integer, depending on where the component lives on the Yee mesh)
+- Time derivative, centered on step $n$:
+$$(\mathbb D_t F)|^{n}_{i,j,k}\equiv\frac{F|^{n+\frac12}_{i,j,k}-F|^{n-\frac12}_{i,j,k}}{\Delta t_{\rm sim}}$$
+- Space derivative, centered on cell $(i,j,k)$:
+$$(\mathbb D_x F)|^{n}_{i,j,k}\equiv\frac{F|^{n}_{i+\frac12,j,k}-F|^{n}_{i-\frac12,j,k}}{\Delta x}$$
+- $\mathbb D_y,\ \mathbb D_z$ defined the same way
+
+## Maxwell-Ampère: advance $\mathbf E$ from $n$ to $n+1$
+$$
+\tfrac{1}{c^2}(\mathbb D_t E_x)|^{n+\frac12}_{i+\frac12,j,k} = (\mathbb D_yB_z-\mathbb D_zB_y-\mu_0J_x)|^{n+\frac12}_{i+\frac12,j,k}
+$$
+- similarly for $y,z$: move the half spacial index to $j,k$ resp and $\mathbb D, B$ subscripts according to the curl operator
+- Update at every $\mathbf E$ mesh point:
+$$\mathbf E|^{n+1}=\mathbf E|^{n}+\Delta t_{\rm sim}\,(\mathbb D_t\mathbf E)|^{n+\frac12}$$
+- Needs $\mathbf B$ and $\mathbf J$ at $n+\tfrac12$ (this is why they are staggered in time)
+
+## Maxwell-Faraday: advance $\mathbf B$ from $n-\tfrac12$ to $n+\tfrac12$
+$$
+(\mathbb D_t B_x)|^{n}_{i,j+\frac12,k+\frac12} = -(\mathbb D_yE_z-\mathbb D_zE_y)|^{n}_{i,j+\frac12,k+\frac12}
+$$
+- similarly for $y,z$
+
+- Update at every $\mathbf B$ mesh point:
+$$\mathbf B|^{n+\frac12}=\mathbf B|^{n-\frac12}+\Delta t_{\rm sim}\,(\mathbb D_t\mathbf B)|^{n}$$
+- Needs only $\mathbf E$ at $n$
+
+## Maxwell-Thomson: $\nabla\cdot\mathbf B=0$ is preserved
+$$(\mathbb D_xB_x+\mathbb D_yB_y+\mathbb D_zB_z)|^{n+\frac12}=(\mathbb D_xB_x+\mathbb D_yB_y+\mathbb D_zB_z)|^{n-\frac12}$$
+- The discrete divergence of a discrete curl is exactly zero, so the divergence never changes
+- If $\nabla\cdot\mathbf B=0$ initially, it stays zero at all times (to round-off)
+
+## Maxwell-Gauss: $\nabla\cdot\mathbf E=\rho/\varepsilon_0$
+$$(\mathbb D_xE_x+\mathbb D_yE_y+\mathbb D_zE_z)|^{n}_{i,j,k}-\frac{\rho|^{n}_{i,j,k}}{\varepsilon_0}=0$$
+- Not solved explicitly
+- Satisfied automatically if the discrete charge conservation holds:
+$$\partial_t\rho+\nabla\cdot\mathbf J=0$$
+- Hence the current deposition must be built to conserve charge (Esirkepov)
+
+## One field iteration
+1. $\mathbf B^{n-\frac12}\to\mathbf B^{n+\frac12}$ using $\mathbf E^{n}$
+2. $\mathbf E^{n}\to\mathbf E^{n+1}$ using $\mathbf B^{n+\frac12}$ and $\mathbf J^{n+\frac12}$
+
 
 # Slide 6
 
