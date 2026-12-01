@@ -1,7 +1,6 @@
-
 # Slide 1
 
-## Klimintovich (exact, discrete)
+## Klimontovich (exact, discrete)
 
 $$\mathcal N_s(\boldsymbol r,\boldsymbol p,t)=\sum_{i}\delta\big(\boldsymbol r-\boldsymbol r_i(t)\big)\,\delta\big(\boldsymbol p-\boldsymbol p_i(t)\big)$$
 $$\partial_t \mathcal N_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r}\mathcal N_s+q_s\left[\mathbf E^m+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m\right]\cdot\nabla_{\boldsymbol p}\mathcal N_s=0 .$$
@@ -15,7 +14,7 @@ $$
 
 $$\partial_t f_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r} f_s+q_s\left[\mathbf E^m_{(0)}+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m_{(0)}\right]\cdot\nabla_{\boldsymbol p} f_s=0 $$
 - where $f_s = \langle \mathcal N_s \rangle$
-- fields are sourced by smooth $\rho, J$ build from $f_s$
+- fields are sourced by smooth $\rho, J$ built from $f_s$
 - $E^m_{(0)}, B^m_{(0)}$ are smooth macroscopic fields from taking the ensemble average of the microscopic fields:
 $$
 \mathbf E^m_{(0)}=\langle\mathbf E^m\rangle , \quad \mathbf B^m_{(0)}=\langle\mathbf B^m\rangle
@@ -25,44 +24,47 @@ $$\rho=\sum_s q_s\int f_s\,d^3p,\qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbo
 
 
 ![](./images/kinetic-to-pic.png)
+
+
 # Slide 2
 
 ## Why can the right-hand side be dropped?
 
-Split into mean + fluctuation:
+Split each quantity into a smooth mean and a fluctuation:
 $$\mathcal N_s=f_s+\delta\mathcal N_s,\qquad \mathbf E^m=\mathbf E^m_{(0)}+\delta\mathbf E,\qquad \mathbf B^m=\mathbf B^m_{(0)}+\delta\mathbf B$$
 
-Averaging Klimontovich gives:
+Averaging the Klimontovich equation gives:
 $$
 \partial_t f_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r} f_s+q_s\left[\mathbf E^m_{(0)}+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m_{(0)}\right]\cdot\nabla_{\boldsymbol p} f_s=
-\\ -q_s\Big\langle\Big[\delta\mathbf E+\frac{\boldsymbol p}{m_s\gamma}\times\delta\mathbf B\Big]\cdot\nabla_{\boldsymbol p}\,\delta\mathcal N_s\Big\rangle
+\underbrace{-q_s\Big\langle\Big[\delta\mathbf E+\frac{\boldsymbol p}{m_s\gamma}\times\delta\mathbf B\Big]\cdot\nabla_{\boldsymbol p}\,\delta\mathcal N_s\Big\rangle}_{\text{collision term}}
 $$
 
-- right-hand side = **collision term** (correlated fluctuations)
-- Vlasov: this term is neglected
+- The right-hand side is a **collision term**: correlations between the field fluctuations (close-range kicks from nearby particles) and the density fluctuations
+- Setting it to zero gives the collisionless Vlasov equation
 
-## Two flavors of Coulomb interaction
-- **Collective (long-range):** smooth field from many distant particles, $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$
-- **Binary (close-range):** sharp kicks from nearby particles, $\delta\mathbf E,\delta\mathbf B$
+## Why it is negligible
 
-## Screening and validity
-- Opposite charges cancel a particle's field beyond the Debye length:
-$$\lambda_D=\sqrt{\frac{\varepsilon_0 k_B T_e}{n_e e^2}}$$
-- where $n_e$ is the electron number density
-- If $n_e\lambda_D^3\gg1$: many particles per Debye sphere, so single close encounters are small corrections
-- Collective field dominates, so the collision term is negligible
-- If not (dense, cold plasma, long times): collisions must be added back
-- PIC: macroparticles sample $f_s$ and follow Vlasov-like dynamics (mean fields only, collisions neglected); not exactly Vlasov, since the finite particle number adds numerical noise
-- Formally it could reach the Klimontovich description only with $w_\ell=1$ and resolved Coulomb interactions, which is not done in practice.
+$$\lambda_D=\sqrt{\frac{\varepsilon_0\,k_B\,T_e}{n_e\,e^2}}$$
 
+> $\lambda_D$: Debye length [m]  
+> $\varepsilon_0=8.854\times10^{-12}$ F/m: vacuum permittivity  
+> $k_B=1.381\times10^{-23}$ J/K: Boltzmann constant  
+> $T_e$: electron temperature [K] (if given in eV, $k_BT_e=T_{\rm eV}\times1.602\times10^{-19}$ J)  
+> $n_e$: electron number density [m$^{-3}$]  
+> $e=1.602\times10^{-19}$ C: elementary charge  
 
+- Each particle is mainly driven by the **smooth collective field** of very many particles
+- Beyond the Debye length $\lambda_D$ a charge is screened, so only nearby particles can give sharp kicks
+- If $n_e\lambda_D^3\gg1$ (many particles per Debye sphere, i.e. hot and/or low-density plasma), strong close encounters are rare and the many distant ones are individually weak
+- Collisions are much slower than the collective response of the plasma ($\nu_c\ll\omega_p$)
+- Collective processes (waves, instabilities, laser-plasma interaction) happen on the timescale $\sim1/\omega_p$, so collisions have almost no time to act
 
 # Slide 3
 
 ## Macroparticles and shape functions
 
 PIC samples the distribution with macroparticles:
-$$f_s(\boldsymbol r,\boldsymbol p,t)\simeq\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r)$$
+$$f_s(\boldsymbol r,\boldsymbol p,t)\simeq\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))$$
 - $w_\ell$: statistical weight (number of real particles represented)
 - $\mathcal S_\alpha$: shape factor of order $\alpha$ (finite spatial extent of the macroparticle)
 - momentum stays a delta; only space is spread
@@ -74,9 +76,15 @@ $$\mathcal S_\alpha(\boldsymbol r)=\mathcal S_\alpha(x)\times\mathcal S_\alpha(y
 $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}_{\times(\alpha+1)}(\xi),\qquad \mathcal S_0(\xi)=\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}-\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)$$
 - $\mathcal H$: Heaviside step function, $\Delta\xi=\Delta x,\Delta y,\Delta z$
 - Extent: a few mesh cells, comparable to (ideally smaller than) $\lambda_D$
+- Explicit forms for $\alpha=0,1,2$: backup
 
 
 ![](./images/shape_func.jpg)
+
+
+# Slide 4
+
+## Gather and deposit: coupling particles and mesh
 
 ## Fields felt by a macroparticle
 - Shape-weighted field (low-frequency part, $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$):
@@ -102,28 +110,37 @@ $$
 \partial_{t} \rho+\nabla \cdot \mathbf{J}=0
 $$
 
+- A charge-conserving current deposition is needed (Esirkepov: backup)
 
-## Slide 4
 
-## Yee grid and leap-frog algorithm
+# Slide 5
+
+## Leap-frog and time staggering
 
 ## Leap-frog scheme
 For a field obeying
 $$\frac{\partial^2 \mathrm F}{\partial\xi^2}=A(\mathrm F)$$
 the derivative and the field are advanced alternately, offset by half a step:
 $$\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}=\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n-\frac12}+A(\mathrm F^n)\,\Delta\xi,\qquad \mathrm F^{n+1}=\mathrm F^n+\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}\Delta\xi$$
-- centered, second-order scheme (better than classical Euler)
+- centered, second-order scheme (better than classical Euler; proof: backup)
 - used for both the fields (FDTD) and the particle motion
 
 
 ![](./images/leapfrog.png)
+
 ## Staggering in time
 - $\mathbf E$ (and $\rho$) known at integer steps $n\,\Delta t_{\rm sim}$
 - $\mathbf B$ and $\mathbf J$ known at half steps $\left(n+\tfrac12\right)\Delta t_{\rm sim}$
 - reason: $\partial_t\mathbf E$ depends on $\mathbf B$ and $\mathbf J$, and $\partial_t\mathbf B$ depends only on $\mathbf E$
 - particles follow the same pattern: $\boldsymbol p_\ell$ at $n\pm\tfrac12$, $\boldsymbol r_\ell$ at $n$
+- the size of the time step is bounded by the mesh size: see the CFL condition (slide 8)
 
-## Staggering in space: the Yee lattice
+
+# Slide 6
+
+## Yee lattice in space
+
+## Staggering in space
 - Only one arrangement satisfies all space-time constraints between $\mathbf E,\mathbf B,\rho,\mathbf J$
 - **Primal mesh:** $\mathbf E$ and $\mathbf J$ components at the center of the cell **edges** parallel to their axis
 - **Dual mesh:** $\mathbf B$ components at the center of the cell **faces** perpendicular to their axis
@@ -137,23 +154,20 @@ $$\left.(\mathbb D_t F)\right|^{n}\equiv\frac{F^{n+\frac12}-F^{n-\frac12}}{\Delt
 - $\mathbb D_y,\mathbb D_z$ defined the same way
 - centered differences: each derivative lands exactly on the position of the field it updates
 
-# Slide 5
+
+# Slide 7
 
 ## Discretization of Maxwell's equations
 
 ## Notation
 - $F|^{n}_{i,j,k}$: component of $F$ at cell $(i,j,k)$ and step $n$ (indices may be integer or half-integer, depending on where the component lives on the Yee mesh)
-- Time derivative, centered on step $n$:
-$$(\mathbb D_t F)|^{n}_{i,j,k}\equiv\frac{F|^{n+\frac12}_{i,j,k}-F|^{n-\frac12}_{i,j,k}}{\Delta t_{\rm sim}}$$
-- Space derivative, centered on cell $(i,j,k)$:
-$$(\mathbb D_x F)|^{n}_{i,j,k}\equiv\frac{F|^{n}_{i+\frac12,j,k}-F|^{n}_{i-\frac12,j,k}}{\Delta x}$$
-- $\mathbb D_y,\ \mathbb D_z$ defined the same way
+- Derivatives $\mathbb D_t,\ \mathbb D_{x,y,z}$ are those defined on the previous slide
 
 ## Maxwell-Ampère: advance $\mathbf E$ from $n$ to $n+1$
 $$
 \tfrac{1}{c^2}(\mathbb D_t E_x)|^{n+\frac12}_{i+\frac12,j,k} = (\mathbb D_yB_z-\mathbb D_zB_y-\mu_0J_x)|^{n+\frac12}_{i+\frac12,j,k}
 $$
-- similarly for $y,z$: move the half spacial index to $j,k$ resp and $\mathbb D, B$ subscripts according to the curl operator
+- similarly for $y,z$: move the half spatial index to $j,k$ respectively and the $\mathbb D, B$ subscripts according to the curl operator
 - Update at every $\mathbf E$ mesh point:
 $$\mathbf E|^{n+1}=\mathbf E|^{n}+\Delta t_{\rm sim}\,(\mathbb D_t\mathbf E)|^{n+\frac12}$$
 - Needs $\mathbf B$ and $\mathbf J$ at $n+\tfrac12$ (this is why they are staggered in time)
@@ -179,8 +193,24 @@ $$(\mathbb D_xE_x+\mathbb D_yE_y+\mathbb D_zE_z)|^{n}_{i,j,k}-\frac{\rho|^{n}_{i
 - Satisfied automatically if the discrete charge conservation holds:
 $$\partial_t\rho+\nabla\cdot\mathbf J=0$$
 - Hence the current deposition must be built to conserve charge (Esirkepov)
+- Proofs of both preservation properties: backup
 
-# Slide 6
+
+# Slide 8
+
+## CFL condition
+
+## Stability of the Yee scheme
+$$c\,\Delta t_{\rm sim}<\sqrt{\frac{1}{\Delta x^{-2}+\Delta y^{-2}+\Delta z^{-2}}}$$
+- Meaning: light must not travel further than the mesh can transmit information in one iteration (about one cell)
+- 1D: $c\,\Delta t_{\rm sim}<\Delta x$
+- Cubic cells in $d$ dimensions: $c\,\Delta t_{\rm sim}<\Delta x/\sqrt d$ (2D: $\Delta x/\sqrt2$, 3D: $\Delta x/\sqrt3$)
+- If violated: numerical modes grow exponentially (derivation: backup)
+- Since $v<c$, a macroparticle moves less than one cell per iteration
+- Gather and deposit stencils therefore stay local (relevant for domain decomposition)
+
+
+# Slide 9
 
 ## Boris pusher
 
@@ -190,17 +220,19 @@ $$\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}
 - They do not commute, so the order matters
 - Boris idea: half translation, full rotation, half translation
 - Input: $\boldsymbol p_\ell^{\,n-\frac12}$ and fields $\mathbf E^n,\mathbf B^n$ interpolated at $\boldsymbol r_\ell^{\,n}$
+- Why not a simple explicit Euler step? It does not conserve $|\boldsymbol p|$ in a magnetic field (backup)
 
 
 ![](./images/boris-pusher.jpg)
+
 ## Step 1: first half electric kick
 $$\boldsymbol p_\ell^{\,n-}=\boldsymbol p_\ell^{\,n-\frac12}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n$$
 
 ## Step 2: full magnetic rotation
 $$\boldsymbol p_\ell^{\,n+}=\boldsymbol p_\ell^{\,n-}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n+}+\boldsymbol p_\ell^{\,n-}}{2\,m_\ell\,\gamma_\ell^{\,n}}\times\mathbf B^n,\qquad \gamma_\ell^{\,n}=\sqrt{1+\left|\frac{\boldsymbol p_\ell^{\,n-}}{m_\ell c}\right|^2}$$
-- $\mathbf B$ does no work, so $|\boldsymbol p_\ell^{\,n+}|=|\boldsymbol p_\ell^{\,n-}|$ and $\gamma$ is unchanged by the rotation
+- $\mathbf B$ does no work, so $|\boldsymbol p_\ell^{\,n+}|=|\boldsymbol p_\ell^{\,n-}|$ and $\gamma$ is unchanged by the rotation (proof: backup)
 - The relation is **implicit**: the unknown $\boldsymbol p_\ell^{\,n+}$ appears on both sides
-- With a few extra algebraic steps it can be rewritten as an **explicit** update (two successive cross products, using two rotation vectors built from $\mathbf B^n$)
+- With a few extra algebraic steps it can be rewritten as an **explicit** update (two successive cross products, using two rotation vectors built from $\mathbf B^n$; backup)
 - Result: a pure rotation of $\boldsymbol p_\ell^{\,n-}$, with no linear system to solve per particle
 
 ## Step 3: second half electric kick
@@ -213,5 +245,39 @@ $$\boldsymbol r_\ell^{\,n+1}=\boldsymbol r_\ell^{\,n}+\Delta t_{\rm sim}\,(\math
 ## Remarks
 - Second-order accurate, time-reversible, volume-preserving in phase space
 - Standard choice in PIC codes thanks to its low cost and good long-time behavior
-- Alternatives exist that behave better in some regimes, for example for relativistic drifts in crossed $\mathbf E$ and $\mathbf B$ (Vay 2008, Higuera-Cauchy, Zenitani-Kato 2020)
-- Some pushers add QED or radiation-reaction corrections for extreme fields
+
+
+
+# Backup
+
+## Esirkepov method: principle and weights
+
+## Goal
+- Deposit $\mathbf J$ such that the discrete continuity equation holds **exactly**, for each macroparticle
+- Particle of charge $q$ (weight included) moving from $\boldsymbol r^{n}$ to $\boldsymbol r^{n+1}$ (given by the pusher)
+- $S^{0}_{ijk}$, $S^{1}_{ijk}$: dimensionless shape weights at the old and new positions, products of 1D weights; $\Delta S=S^1-S^0$; $\Delta V=\Delta x\Delta y\Delta z$
+- Charge on the mesh: $\rho^{n}_{ijk}=q\,S^0_{ijk}/\Delta V$
+- Required:
+$$\frac{J_{x}|_{i+\frac12,j,k}-J_{x}|_{i-\frac12,j,k}}{\Delta x}+\frac{J_{y}|_{i,j+\frac12,k}-J_{y}|_{i,j-\frac12,k}}{\Delta y}+\frac{J_{z}|_{i,j,k+\frac12}-J_{z}|_{i,j,k-\frac12}}{\Delta z}=-\frac{q\,\Delta S_{ijk}}{\Delta t_{\rm sim}\,\Delta V}$$
+
+## Idea: split $\Delta S$ into one term per direction
+$$\Delta S_{ijk}=W^x_{ijk}+W^y_{ijk}+W^z_{ijk}$$
+- Each direction then obeys a 1D recursion:
+$$J_x|_{i+\frac12,j,k}=J_x|_{i-\frac12,j,k}-\frac{q}{\Delta t_{\rm sim}\,\Delta y\,\Delta z}\,W^x_{ijk}$$
+- and cyclically for $J_y$, $J_z$
+- Weights:
+$$W^x_{ijk}=\Delta S^x_i\left[S^0_{y,j}S^0_{z,k}+\tfrac12\Delta S^y_jS^0_{z,k}+\tfrac12S^0_{y,j}\Delta S^z_k+\tfrac13\Delta S^y_j\Delta S^z_k\right]$$
+- $W^y,W^z$: cyclic permutation of $(x,y,z)$
+
+## Algorithm for one particle
+1. Compute the 1D weights at $\boldsymbol r^n$ and $\boldsymbol r^{n+1}$ on the union of their supports
+2. Compute $W^x,W^y,W^z$ on that stencil
+3. Cumulative sum of $W^x$ along $x$ (starting from $J_x=0$ at the edge of the stencil), same for $y,z$
+4. Add the result to the global $\mathbf J$ arrays (atomic or per-patch accumulation)
+
+## Remarks
+- $\mathbf J$ is obtained at $n+\tfrac12$, on the Yee positions, from the displacement $\boldsymbol r^{n+1}-\boldsymbol r^n$
+- $\sum_i\Delta S^x_i=0$ (the weights always sum to 1), so the cumulative sums vanish outside the stencil
+- Thanks to the CFL condition the particle moves less than one cell, so the stencil has at most $\alpha+2$ points per direction
+
+
