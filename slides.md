@@ -76,7 +76,7 @@ $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}
 - Extent: a few mesh cells, comparable to (ideally smaller than) $\lambda_D$
 
 
-![](./images/shape_func.ppm)
+![](./images/shape_func.jpg)
 
 ## Fields felt by a macroparticle
 - Shape-weighted field (low-frequency part, $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$):
