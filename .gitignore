@@ -9,3 +9,10 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+./pic-presentation/main.aux            
+./pic-presentation/main.fdb_latexmk    
+./pic-presentation/main.fls            
+./pic-presentation/main.log            
+./pic-presentation/main.nav            
+./pic-presentation/main.pdf            
