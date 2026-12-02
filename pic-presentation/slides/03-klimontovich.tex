@@ -3,9 +3,10 @@
 \small
 \[\mathcal N_s(\boldsymbol r,\boldsymbol p,t)=\sum_{i}\delta\big(\boldsymbol r-\boldsymbol r_i(t)\big)\,\delta\big(\boldsymbol p-\boldsymbol p_i(t)\big)\]
 \[\partial_t \mathcal N_s+\underbrace{\frac{\boldsymbol p}{m_s\gamma}}_{\text{velocity}}\cdot\nabla_{\boldsymbol r}\mathcal N_s+\underbrace{q_s\left[\mathbf E^m+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m\right]}_{\text{force }d\boldsymbol p/dt}\cdot\nabla_{\boldsymbol p}\mathcal N_s=0\]
-\[\rho=\sum_s q_s\int\mathcal N_s\,d^3p , \qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p\]
+\[\rho^m=\sum_s q_s\int\mathcal N_s\,d^3p , \qquad \mathbf J^m=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p\]
 \begin{itemize}
-  \item $\mathbf E^m,\mathbf B^m$: microscopic fields, sourced by the exact $\rho,\mathbf J$
-  \item Includes high frequencies
+  \item $\mathbf E^m,\mathbf B^m$: microscopic fields, sourced by the singular $\rho^m,\mathbf J^m$ ($\sim1/r^2$ near each charge)
+  \item Resolves every scale, down to the interparticle spacing $n^{-1/3}$
+  \item Exact for classical point charges: no ionization or pair creation, no radiation reaction, self-field excluded
 \end{itemize}
 \end{frame}

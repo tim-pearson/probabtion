@@ -7,7 +7,7 @@
 4. Stability and limits of the method
 
 ## Key message
-- PIC is a numerical method that samples the Vlasov-Maxwell system with macroparticles
+- PIC is a numerical method that samples $f_s$ with macroparticles following the Vlasov-Maxwell characteristics
 - It is not an exact solution of Vlasov, nor of the $N$-body problem
 - Goal: build the foundations needed to work on Smilei
 
@@ -19,11 +19,13 @@
 $$\mathcal N_s(\boldsymbol r,\boldsymbol p,t)=\sum_{i}\delta\big(\boldsymbol r-\boldsymbol r_i(t)\big)\,\delta\big(\boldsymbol p-\boldsymbol p_i(t)\big)$$
 $$\partial_t \mathcal N_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r}\mathcal N_s+q_s\left[\mathbf E^m+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m\right]\cdot\nabla_{\boldsymbol p}\mathcal N_s=0 .$$
 - where $E^m,B^m$ are full microscopic fields
-- they are sourced by exact:
+- they are sourced by the exact (singular) densities:
 $$
-\rho=\sum_s q_s\int\mathcal N_s\,d^3p , \quad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p
+\rho^m=\sum_s q_s\int\mathcal N_s\,d^3p , \quad \mathbf J^m=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p
 $$
-- exact description of **one** microscopic configuration, at all scales (including the fine, high-frequency structure of individual particles)
+- the fields are singular near each charge ($\sim1/r^2$)
+- exact description of **one** microscopic configuration, at all scales down to the interparticle spacing $n^{-1/3}$
+- exact within its assumptions: classical point charges, conservative species (no ionization, pair creation, ...), no radiation reaction, each particle's own self-field excluded
 
 ## Vlasov (mean-field, collisionless)
 
@@ -39,7 +41,20 @@ $$\rho=\sum_s q_s\int f_s\,d^3p,\qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbo
 ## Two different kinds of description
 - $\mathcal N_s$: a snapshot of one specific plasma, with the exact position of every particle (a sum of Dirac deltas)
 - $f_s$: a smooth density, obtained by averaging over many realizations of the plasma; the fine structure, which is random from one realization to the next, cancels out
-- In Fourier space: a delta contains all wavenumbers, whereas $f_s$ keeps only the low ones (loss of the high frequencies)
+- What is lost is the uncorrelated, fine-scale granularity from particle discreteness (scales $\lesssim\lambda_D$, around $n^{-1/3}$), **not** high frequencies as such: a laser at $\omega_0\gg\omega_p$ is coherent and lives entirely in $\mathbf E^m_{(0)}$
+- Identifying the ensemble average with a low-pass filter is a scale-separation assumption (the thesis splits by frequency, eq. 2.63, then sets $\langle\mathbf E_{(0)}\rangle=\mathbf E_{(0)}$)
+
+| | Klimontovich $\mathcal N_s$ | Vlasov $f_s$ |
+|---|---|---|
+| Math type | random sum of Dirac deltas (a measure, not a function); the equation only holds in the weak sense | smooth, deterministic function on phase space |
+| Represents | exact state of one realization (the $N$-body problem rewritten) | expected density over the ensemble, two-particle correlations dropped |
+| Field | microscopic $\mathbf E^m$, singular at each charge | smooth mean field $\mathbf E^m_{(0)}$ |
+| Scales | all, down to $b_0$ and $n^{-1/3}$ | $\gg n^{-1/3}$: $\lambda_D$, $c/\omega_p$, $1/\omega_p$, laser wavelength |
+| Status | exact, but an $N$-body problem | approximate: average + truncation |
+
+- **Same differential operator** $\partial_t+\boldsymbol v\cdot\nabla_{\boldsymbol r}+\boldsymbol F\cdot\nabla_{\boldsymbol p}$ in both: the difference is the object it acts on and the field that pushes it
+- Weak coupling: $b_0\ll n^{-1/3}\ll\lambda_D$, equivalent to $n_e\lambda_D^3\gg1$ ($b_0=e^2/4\pi\varepsilon_0k_BT$: distance of closest approach)
+- Macroparticles bring back a delta-type object: a PIC run is a Klimontovich system for a fictitious plasma of few, large, finite-size particles in their own field, which approaches Vlasov as the number of macroparticles per Debye sphere grows; what is left is numerical noise and numerical collisions (thesis p. 50-51)
 - They cannot be compared point by point, only through integrals over regions containing many particles (such as $\rho$ and $\mathbf J$)
 - The two agree for slow, collective quantities, **not** at the level of individual particles
 - Going from one to the other is not just averaging: see next slide
@@ -86,11 +101,13 @@ $$\lambda_D=\sqrt{\frac{\varepsilon_0\,k_B\,T_e}{n_e\,e^2}}$$
 > $n_e$: electron number density [m$^{-3}$]  
 > $e=1.602\times10^{-19}$ C: elementary charge  
 
-- Each particle is mainly driven by the **smooth collective field** of very many particles
-- Beyond the Debye length $\lambda_D$ a charge is screened, so only nearby particles can give sharp kicks
-- If $n_e\lambda_D^3\gg1$ (many particles per Debye sphere, i.e. hot and/or low-density plasma), strong close encounters are rare and the many distant ones are individually weak
-- Collisions are much slower than the collective response of the plasma ($\nu_c\ll\omega_p$)
-- Collective processes (waves, instabilities, laser-plasma interaction) happen on the timescale $\sim1/\omega_p$, so collisions have almost no time to act
+These are one chain of reasoning, not three independent reasons:
+1. $\Lambda=n_e\lambda_D^3\gg1$ (weak coupling; hot and/or low-density plasma): many particles per Debye sphere, potential energy between neighbours $\ll$ kinetic energy, charges beyond $\lambda_D$ are screened
+2. Hence the mean field dominates: each particle feels $\sim\Lambda$ contributions; strong close (large-angle) encounters are rare, distant ones ($b_0<b<\lambda_D$) are many but individually weak and add up to the Coulomb logarithm $\ln\Lambda$; the RHS is $\sim(\ln\Lambda/\Lambda)\times$ the LHS
+3. Hence collisions are slow: $\nu_c/\omega_p\sim\ln\Lambda/\Lambda\ll1$; collective processes (waves, instabilities, laser-plasma interaction) act on $\sim1/\omega_p$, collisional relaxation takes $\sim\Lambda/\ln\Lambda$ plasma periods
+
+- Strict condition: $\nu_c T_{\rm sim}\ll1$ and $\lambda_{\rm mfp}\gg L$ (gradient length), not only $\nu_c\ll\omega_p$
+- It can hold in some regions and species and not others (thesis p. 49): at $n=10^{29}$ m$^{-3}$, $T=1$ keV gives $n\lambda_D^3\approx40$ (marginal), $T=10$ eV gives $\approx0.04$ (strongly coupled, collisional)
 
 
 # Slide 3

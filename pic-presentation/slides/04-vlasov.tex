@@ -2,7 +2,7 @@
 \begin{frame}{Vlasov: mean-field, collisionless}
 \footnotesize
 \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\itemsep}{1pt}
-\[\mathbf E^m=\mathbf E^m_{(0)}+\delta\mathbf E,\qquad \mathbf B^m=\mathbf B^m_{(0)}+\delta\mathbf B\]
+\[\mathcal N_s=f_s+\delta\mathcal N_s,\qquad\mathbf E^m=\mathbf E^m_{(0)}+\delta\mathbf E,\qquad \mathbf B^m=\mathbf B^m_{(0)}+\delta\mathbf B\]
 \[
 \partial_t f_s+\underbrace{\frac{\boldsymbol p}{m_s\gamma}}_{\text{velocity}}\cdot\nabla_{\boldsymbol r} f_s+\underbrace{q_s\left[\mathbf E^m_{(0)}+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m_{(0)}\right]}_{\text{force }d\boldsymbol p/dt}\cdot\nabla_{\boldsymbol p} f_s=
 \underbrace{-q_s\Big\langle\Big[\delta\mathbf E+\frac{\boldsymbol p}{m_s\gamma}\times\delta\mathbf B\Big]\cdot\nabla_{\boldsymbol p}\,\delta\mathcal N_s\Big\rangle}_{\text{collision term}}
@@ -11,13 +11,13 @@
 \begin{columns}[T]
 \begin{column}{0.66\textwidth}
 \begin{itemize}
-  \item $f_s=\langle\mathcal N_s\rangle$, $\mathbf E^m_{(0)}=\langle\mathbf E^m\rangle$, $\mathbf B^m_{(0)}=\langle\mathbf B^m\rangle$: smooth, high frequencies lost
+  \item $f_s=\langle\mathcal N_s\rangle$, $\mathbf E^m_{(0)}=\langle\mathbf E^m\rangle$, $\mathbf B^m_{(0)}=\langle\mathbf B^m\rangle$: smooth, fine-scale fluctuations from particle discreteness averaged out
   \item $\langle\delta\mathbf E\rangle=\langle\delta\mathcal N_s\rangle=0$, but the average of their product is not: not closed
   \item \textbf{Vlasov} = averaging + dropping the collision term, because:
   \begin{itemize}
-    \item particles are driven mainly by the smooth collective field
-    \item $n_e\lambda_D^3\gg1$: close encounters are rare and weak
-    \item $\nu_c\ll\omega_p$: collisions are too slow on the collective timescale $\sim1/\omega_p$
+    \item $n_e\lambda_D^3\gg1$: many particles per Debye sphere, charges beyond $\lambda_D$ are screened
+    \item strong close encounters are rare, distant ones are many but individually weak: RHS $\sim(\ln\Lambda/\Lambda)\times$ LHS, $\Lambda=n_e\lambda_D^3$
+    \item hence $\nu_c/\omega_p\sim\ln\Lambda/\Lambda\ll1$; valid if $\nu_c T_{\rm sim}\ll1$ and $\lambda_{\rm mfp}\gg L$
   \end{itemize}
 \end{itemize}
 \end{column}
