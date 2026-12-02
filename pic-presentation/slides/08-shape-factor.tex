@@ -4,9 +4,13 @@
 \begin{column}{0.6\textwidth}
 \small
 \[\mathcal S_\alpha(\boldsymbol r)=\mathcal S_\alpha(x)\times\mathcal S_\alpha(y)\times\mathcal S_\alpha(z)\]
-Built by $(\alpha+1)$ successive convolutions of the order-0 shape:
+Built from $(\alpha+1)$ copies of the order-0 shape ($\alpha$ convolutions):
 \[\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}_{\times(\alpha+1)}(\xi)\]
-\[\mathcal S_0(\xi)=\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}-\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)\]
+\[\mathcal S_0(\xi)=\frac{1}{\Delta\xi}\,\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}+\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)\]
+\begin{itemize}
+  \item $\mathcal H$: Heaviside, $\Delta\xi=\Delta x,\Delta y,\Delta z$
+  \item Normalized: $\int\mathcal S_\alpha\,d^3r=1$, width $(\alpha+1)$ cells
+\end{itemize}
 \end{column}
 \begin{column}{0.38\textwidth}
 \centering

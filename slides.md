@@ -109,10 +109,11 @@ $$f_s(\boldsymbol r,\boldsymbol p,t)\approx\sum_\ell w_\ell\,\delta\big(\boldsym
 ## Shape factor
 - Product of 1D shape factors:
 $$\mathcal S_\alpha(\boldsymbol r)=\mathcal S_\alpha(x)\times\mathcal S_\alpha(y)\times\mathcal S_\alpha(z)$$
-- Built by $(\alpha+1)$ successive convolutions of the order-0 shape:
-$$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}_{\times(\alpha+1)}(\xi),\qquad \mathcal S_0(\xi)=\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}-\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)$$
+- Built from $(\alpha+1)$ copies of the order-0 shape ($\alpha$ convolutions):
+$$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}_{\times(\alpha+1)}(\xi),\qquad \mathcal S_0(\xi)=\frac{1}{\Delta\xi}\,\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}+\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)$$
 - $\mathcal H$: Heaviside step function, $\Delta\xi=\Delta x,\Delta y,\Delta z$
-- Normalization: each shape is divided by $\Delta\xi$ so that its integral is 1
+- Normalization: the $1/\Delta\xi$ in $\mathcal S_0$ makes every $\mathcal S_\alpha$ integrate to 1 (units of 1/volume in 3D)
+- Note: the thesis (eq. 2.74) writes $\mathcal H(\xi/\Delta\xi-\tfrac12)$, which makes the product identically zero
 - Extent: a few mesh cells, comparable to (ideally smaller than) $\lambda_D$
 
 
@@ -130,10 +131,11 @@ $$\mathbf E(\boldsymbol r_\ell,t)\equiv\iiint\mathbf E^m(\boldsymbol r_\ell-\bol
 - $\boldsymbol r'$: displacement scanning the particle's volume
 - $\mathcal S_\alpha$: weight, normalized to $\int\mathcal S_\alpha\,d^3r=1$
 - Numerically (field interpolation): weighted sum over only the $(\alpha+1)^3$ cells under the shape:
-$$\mathbf E(\boldsymbol r_\ell)\approx\sum_{i,j,k}\mathbf E\big|_{i,j,k}\;\mathcal S_\alpha(\boldsymbol r_\ell-\boldsymbol r_{i,j,k})$$
+$$\mathbf E(\boldsymbol r_\ell)\approx\sum_{i,j,k}\mathbf E\big|_{i,j,k}\;\Delta V\,\mathcal S_\alpha(\boldsymbol r_\ell-\boldsymbol r_{i,j,k}),\qquad \Delta V=\Delta x\,\Delta y\,\Delta z$$
 - $(i,j,k)$: mesh indices
 - $\mathbf E|_{i,j,k}$: field stored on the mesh
 - $\boldsymbol r_{i,j,k}$: position of that mesh point
+- $\Delta V\,\mathcal S_\alpha$: dimensionless weights that sum to 1 (whereas $\mathcal S_\alpha$ itself has units of 1/volume)
 - $\mathcal S_\alpha=0$ outside a small support, so the sum is not over the whole grid
 - Example (1D, $\alpha=1$): particle 30% of the way from $i$ to $i+1$ gives $E=0.7\,E_i+0.3\,E_{i+1}$
 
