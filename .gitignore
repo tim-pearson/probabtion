@@ -10,12 +10,15 @@ dist/
 build/
 .DS_Store
 
-pic-presentation/main.fls
-pic-presentation/main.aux
-pic-presentation/main.log
-pic-presentation/main.nav
-pic-presentation/main.pdf
-pic-presentation/main.out
-pic-presentation/main.toc
-pic-presentation/main.snm
-pic-presentation/main.fdb_latexmk
+# latex build output (pdf included)
+pic-presentation/build/
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz
