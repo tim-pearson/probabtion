@@ -46,7 +46,17 @@ $$\rho=\sum_s q_s\int f_s\,d^3p,\qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbo
 
 ![](./images/kinetic-to-pic.png)
 
+- **a**: smooth target distribution
+- **a->c**:
+  * store one value per cell
+  * cells everywhere in phase space (expensive)
+- **a->b**:
+  * finite set of sampled macro particles (noisy)
+  * small squares are the shape factors (finite size, not infinitely sharp)
+- **b->d**:
+  * weighting and shape factors lock particles onto gird values
 
+> PIC reaches closer to the initial smooth target distribution as we increase the number of macro particles and grid elements but with far fewer degrees of freedom
 # Slide 2
 
 ## Why can the right-hand side be dropped?
@@ -106,7 +116,7 @@ $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}
 - Extent: a few mesh cells, comparable to (ideally smaller than) $\lambda_D$
 
 
-![](./images/shape_func.jpg)
+![](./images/shape_func.png)
 
 
 # Slide 4
@@ -174,7 +184,7 @@ $$\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}=\left.\frac{\Delta
 - **Charge density $\rho$:** at the cell **corners**
 - Half-integer indices ($i+\tfrac12$, ...) label these offset positions
 
-![](./images/yee-grid.jpg)
+![](./images/yee-grid.png)
 
 ## Numerical derivatives
 $$\left.(\mathbb D_t F)\right|^{n}\equiv\frac{F^{n+\frac12}-F^{n-\frac12}}{\Delta t_{\rm sim}},\qquad \left.(\mathbb D_x F)\right|_{i,j,k}\equiv\frac{F_{i+\frac12,j,k}-F_{i-\frac12,j,k}}{\Delta x}$$
@@ -249,7 +259,7 @@ $$\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}
 - Why not a simple explicit Euler step? It does not conserve $|\boldsymbol p|$ in a magnetic field
 
 
-![](./images/boris-pusher.jpg)
+![](./images/boris-pusher.png)
 
 ## Step 1: first half electric kick
 $$\boldsymbol p_\ell^{\,n-}=\boldsymbol p_\ell^{\,n-\frac12}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n$$
