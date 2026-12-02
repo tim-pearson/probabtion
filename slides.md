@@ -1,3 +1,17 @@
+# Introduction
+
+## What this talk covers
+1. The physical model: from the exact $N$-body description to Vlasov-Maxwell
+2. The numerical representation: macroparticles and shape factors
+3. The PIC algorithm: gather, push, deposit, Maxwell solver
+4. Stability and limits of the method
+
+## Key message
+- PIC is a numerical method that samples the Vlasov-Maxwell system with macroparticles
+- It is not an exact solution of Vlasov, nor of the $N$-body problem
+- Goal: build the foundations needed to work on Smilei
+
+
 # Slide 1
 
 ## Klimontovich (exact, discrete)
@@ -9,19 +23,26 @@ $$\partial_t \mathcal N_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbo
 $$
 \rho=\sum_s q_s\int\mathcal N_s\,d^3p , \quad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p
 $$
+- exact description of **one** microscopic configuration, at all scales (including the fine, high-frequency structure of individual particles)
 
-## Collisionless Vlasov (averaged, smooth)
+## Vlasov (mean-field, collisionless)
 
 $$\partial_t f_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r} f_s+q_s\left[\mathbf E^m_{(0)}+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m_{(0)}\right]\cdot\nabla_{\boldsymbol p} f_s=0 $$
-- where $f_s = \langle \mathcal N_s \rangle$
-- fields are sourced by smooth $\rho, J$ built from $f_s$
-- $E^m_{(0)}, B^m_{(0)}$ are smooth macroscopic fields from taking the ensemble average of the microscopic fields:
+- where $f_s = \langle \mathcal N_s \rangle$ is an ensemble average, a smooth statistical description
+- $E^m_{(0)}, B^m_{(0)}$ are the smooth macroscopic fields from the same average:
 $$
 \mathbf E^m_{(0)}=\langle\mathbf E^m\rangle , \quad \mathbf B^m_{(0)}=\langle\mathbf B^m\rangle
 $$
 - sourced by the smooth densities built from $f_s$:
 $$\rho=\sum_s q_s\int f_s\,d^3p,\qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\,f_s\,d^3p$$
 
+## Two different kinds of description
+- $\mathcal N_s$: a snapshot of one specific plasma, with the exact position of every particle (a sum of Dirac deltas)
+- $f_s$: a smooth density, obtained by averaging over many realizations of the plasma; the fine structure, which is random from one realization to the next, cancels out
+- In Fourier space: a delta contains all wavenumbers, whereas $f_s$ keeps only the low ones (loss of the high frequencies)
+- They cannot be compared point by point, only through integrals over regions containing many particles (such as $\rho$ and $\mathbf J$)
+- The two agree for slow, collective quantities, **not** at the level of individual particles
+- Going from one to the other is not just averaging: see next slide
 
 ![](./images/kinetic-to-pic.png)
 
@@ -40,7 +61,9 @@ $$
 $$
 
 - The right-hand side is a **collision term**: correlations between the field fluctuations (close-range kicks from nearby particles) and the density fluctuations
-- Setting it to zero gives the collisionless Vlasov equation
+- The average of $\delta\mathbf E$ alone and of $\delta\mathcal N_s$ alone vanish, but the average of their **product** does not: the information removed by averaging comes back through this term
+- It depends on the fluctuations, which $f_s$ alone does not determine: the averaged equation is **not closed**
+- Averaging alone does not give Vlasov: **Vlasov = averaging + neglecting this term**, an approximation valid under the conditions below
 
 ## Why it is negligible
 
@@ -59,15 +82,19 @@ $$\lambda_D=\sqrt{\frac{\varepsilon_0\,k_B\,T_e}{n_e\,e^2}}$$
 - Collisions are much slower than the collective response of the plasma ($\nu_c\ll\omega_p$)
 - Collective processes (waves, instabilities, laser-plasma interaction) happen on the timescale $\sim1/\omega_p$, so collisions have almost no time to act
 
+
 # Slide 3
 
 ## Macroparticles and shape functions
 
-PIC samples the distribution with macroparticles:
-$$f_s(\boldsymbol r,\boldsymbol p,t)\simeq\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))$$
+PIC **samples** the Vlasov distribution with macroparticles:
+$$f_s(\boldsymbol r,\boldsymbol p,t)\approx\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))$$
 - $w_\ell$: statistical weight (number of real particles represented)
 - $\mathcal S_\alpha$: shape factor of order $\alpha$ (finite spatial extent of the macroparticle)
 - momentum stays a delta; only space is spread
+- the sum approximates $f_s$ only in the weak sense (integrated against smooth functions such as $\rho,\mathbf J$)
+- one PIC run is **one** noisy realization of this sampling, not an ensemble average
+- this step is numerical, separate from the physical approximation of slide 2
 
 ## Shape factor
 - Product of 1D shape factors:
@@ -75,8 +102,8 @@ $$\mathcal S_\alpha(\boldsymbol r)=\mathcal S_\alpha(x)\times\mathcal S_\alpha(y
 - Built by $(\alpha+1)$ successive convolutions of the order-0 shape:
 $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}_{\times(\alpha+1)}(\xi),\qquad \mathcal S_0(\xi)=\mathcal H\!\left(\tfrac{\xi}{\Delta\xi}-\tfrac12\right)\mathcal H\!\left(\tfrac12-\tfrac{\xi}{\Delta\xi}\right)$$
 - $\mathcal H$: Heaviside step function, $\Delta\xi=\Delta x,\Delta y,\Delta z$
+- Normalization: each shape is divided by $\Delta\xi$ so that its integral is 1
 - Extent: a few mesh cells, comparable to (ideally smaller than) $\lambda_D$
-- Explicit forms for $\alpha=0,1,2$: backup
 
 
 ![](./images/shape_func.jpg)
@@ -87,7 +114,7 @@ $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}
 ## Gather and deposit: coupling particles and mesh
 
 ## Fields felt by a macroparticle
-- Shape-weighted field (low-frequency part, $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$):
+- Shape-weighted field (a spatial low-pass filter, which approximates the mean field $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$ when many macroparticles lie within a Debye sphere):
 $$\mathbf E(\boldsymbol r_\ell,t)\equiv\iiint\mathbf E^m(\boldsymbol r_\ell-\boldsymbol r',t)\,\mathcal S_\alpha(\boldsymbol r_\ell-\boldsymbol r')\,d^3r',\qquad \mathbf B\ \text{same}$$
 - $\boldsymbol r_\ell$: center of macroparticle $\ell$
 - $\boldsymbol r'$: displacement scanning the particle's volume
@@ -122,7 +149,7 @@ For a field obeying
 $$\frac{\partial^2 \mathrm F}{\partial\xi^2}=A(\mathrm F)$$
 the derivative and the field are advanced alternately, offset by half a step:
 $$\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}=\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n-\frac12}+A(\mathrm F^n)\,\Delta\xi,\qquad \mathrm F^{n+1}=\mathrm F^n+\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}\Delta\xi$$
-- centered, second-order scheme (better than classical Euler; proof: backup)
+- centered, second-order scheme (better than classical Euler)
 - used for both the fields (FDTD) and the particle motion
 
 
@@ -190,10 +217,9 @@ $$(\mathbb D_xB_x+\mathbb D_yB_y+\mathbb D_zB_z)|^{n+\frac12}=(\mathbb D_xB_x+\m
 ## Maxwell-Gauss: $\nabla\cdot\mathbf E=\rho/\varepsilon_0$
 $$(\mathbb D_xE_x+\mathbb D_yE_y+\mathbb D_zE_z)|^{n}_{i,j,k}-\frac{\rho|^{n}_{i,j,k}}{\varepsilon_0}=0$$
 - Not solved explicitly
-- Satisfied automatically if the discrete charge conservation holds:
+- Preserved in time if it holds at $t=0$ and the deposited $\rho,\mathbf J$ satisfy the discrete continuity equation:
 $$\partial_t\rho+\nabla\cdot\mathbf J=0$$
-- Hence the current deposition must be built to conserve charge (Esirkepov)
-- Proofs of both preservation properties: backup
+- Hence the current deposition must be built to conserve charge (Esirkepov: backup)
 
 
 # Slide 8
@@ -205,9 +231,9 @@ $$c\,\Delta t_{\rm sim}<\sqrt{\frac{1}{\Delta x^{-2}+\Delta y^{-2}+\Delta z^{-2}
 - Meaning: light must not travel further than the mesh can transmit information in one iteration (about one cell)
 - 1D: $c\,\Delta t_{\rm sim}<\Delta x$
 - Cubic cells in $d$ dimensions: $c\,\Delta t_{\rm sim}<\Delta x/\sqrt d$ (2D: $\Delta x/\sqrt2$, 3D: $\Delta x/\sqrt3$)
-- If violated: numerical modes grow exponentially (derivation: backup)
+- If violated: numerical modes grow exponentially
 - Since $v<c$, a macroparticle moves less than one cell per iteration
-- Gather and deposit stencils therefore stay local (relevant for domain decomposition)
+- Gather and deposit stencils therefore stay local
 
 
 # Slide 9
@@ -220,7 +246,7 @@ $$\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}
 - They do not commute, so the order matters
 - Boris idea: half translation, full rotation, half translation
 - Input: $\boldsymbol p_\ell^{\,n-\frac12}$ and fields $\mathbf E^n,\mathbf B^n$ interpolated at $\boldsymbol r_\ell^{\,n}$
-- Why not a simple explicit Euler step? It does not conserve $|\boldsymbol p|$ in a magnetic field (backup)
+- Why not a simple explicit Euler step? It does not conserve $|\boldsymbol p|$ in a magnetic field
 
 
 ![](./images/boris-pusher.jpg)
@@ -230,9 +256,9 @@ $$\boldsymbol p_\ell^{\,n-}=\boldsymbol p_\ell^{\,n-\frac12}+\frac{\Delta t_{\rm
 
 ## Step 2: full magnetic rotation
 $$\boldsymbol p_\ell^{\,n+}=\boldsymbol p_\ell^{\,n-}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n+}+\boldsymbol p_\ell^{\,n-}}{2\,m_\ell\,\gamma_\ell^{\,n}}\times\mathbf B^n,\qquad \gamma_\ell^{\,n}=\sqrt{1+\left|\frac{\boldsymbol p_\ell^{\,n-}}{m_\ell c}\right|^2}$$
-- $\mathbf B$ does no work, so $|\boldsymbol p_\ell^{\,n+}|=|\boldsymbol p_\ell^{\,n-}|$ and $\gamma$ is unchanged by the rotation (proof: backup)
+- $\mathbf B$ does no work, so $|\boldsymbol p_\ell^{\,n+}|=|\boldsymbol p_\ell^{\,n-}|$ and $\gamma$ is unchanged by the rotation 
 - The relation is **implicit**: the unknown $\boldsymbol p_\ell^{\,n+}$ appears on both sides
-- With a few extra algebraic steps it can be rewritten as an **explicit** update (two successive cross products, using two rotation vectors built from $\mathbf B^n$; backup)
+- With a few extra algebraic steps it can be rewritten as an **explicit** update (two successive cross products, using two rotation vectors built from $\mathbf B^n$)
 - Result: a pure rotation of $\boldsymbol p_\ell^{\,n-}$, with no linear system to solve per particle
 
 ## Step 3: second half electric kick
@@ -245,6 +271,42 @@ $$\boldsymbol r_\ell^{\,n+1}=\boldsymbol r_\ell^{\,n}+\Delta t_{\rm sim}\,(\math
 ## Remarks
 - Second-order accurate, time-reversible, volume-preserving in phase space
 - Standard choice in PIC codes thanks to its low cost and good long-time behavior
+
+
+# Slide 10
+
+## The PIC loop (one iteration)
+
+
+![](./images/pic-loop.png)
+Known at the start of iteration $n$: $\boldsymbol r^{n}$, $\boldsymbol p^{n-\frac12}$, $\mathbf E^{n}$, $\mathbf B^{n-\frac12}$
+
+1. **Faraday:** $\mathbf B^{n-\frac12}\to\mathbf B^{n+\frac12}$ using $\mathbf E^{n}$; then $\mathbf B^{n}\approx\tfrac12(\mathbf B^{n-\frac12}+\mathbf B^{n+\frac12})$
+2. **Gather:** interpolate $\mathbf E^{n},\mathbf B^{n}$ at the particle positions $\boldsymbol r_\ell^{n}$
+3. **Push (Boris):** $\boldsymbol p^{n-\frac12}\to\boldsymbol p^{n+\frac12}$, then $\boldsymbol r^{n}\to\boldsymbol r^{n+1}$
+4. **Deposit (Esirkepov):** compute $\mathbf J^{n+\frac12}$ from the displacement $\boldsymbol r^{n+1}-\boldsymbol r^{n}$
+5. **Ampère:** $\mathbf E^{n}\to\mathbf E^{n+1}$ using $\mathbf B^{n+\frac12}$ and $\mathbf J^{n+\frac12}$
+
+## Remarks
+- Each quantity is used at the time level where it is naturally defined (leap-frog staggering)
+- Cost is dominated by the particle steps (gather, push, deposit), proportional to the number of macroparticles
+- Constraints: CFL for steps 1 and 5, charge conservation for step 4
+
+
+# Conclusion
+
+## What PIC solves, and what it does not
+- PIC is a numerical method for the collisionless Vlasov-Maxwell model: macroparticles follow the characteristics, fields live on the Yee mesh
+- It approaches Vlasov-Maxwell for many macroparticles and small $\Delta x,\Delta t$
+- At finite resolution it carries numerical noise and numerical collisionality, which decrease with more macroparticles per Debye sphere
+- Vlasov itself is a physical approximation of the exact $N$-body description (Klimontovich), valid when $n_e\lambda_D^3\gg1$
+- The two descriptions are different in nature: single realization with all scales versus smooth statistical average
+- Physical collisions are not included by default (separate Monte Carlo module in Smilei)
+
+## Numerical constraints to remember
+- CFL: $c\,\Delta t<\Delta x/\sqrt d$
+- Resolve $\lambda_D$ and $1/\omega_p$ with $\Delta x$ and $\Delta t$
+- Charge-conserving current deposition (Esirkepov) keeps Gauss's law satisfied
 
 
 
@@ -279,5 +341,3 @@ $$W^x_{ijk}=\Delta S^x_i\left[S^0_{y,j}S^0_{z,k}+\tfrac12\Delta S^y_jS^0_{z,k}+\
 - $\mathbf J$ is obtained at $n+\tfrac12$, on the Yee positions, from the displacement $\boldsymbol r^{n+1}-\boldsymbol r^n$
 - $\sum_i\Delta S^x_i=0$ (the weights always sum to 1), so the cumulative sums vanish outside the stencil
 - Thanks to the CFL condition the particle moves less than one cell, so the stencil has at most $\alpha+2$ points per direction
-
-
