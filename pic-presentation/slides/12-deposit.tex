@@ -1,0 +1,13 @@
+% Slide 12: deposit
+\begin{frame}{Deposit: same shape for charge and current projection}
+\[\rho(\boldsymbol r,t)=\sum_\ell q_\ell\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell),\qquad \mathbf J(\boldsymbol r,t)=\sum_\ell\frac{q_\ell\boldsymbol p_\ell}{m_\ell\gamma_\ell}\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell)\]
+\begin{itemize}
+  \item Particle to mesh (deposition), evaluated at the same few cells
+  \item Same weights for gathering (mesh to particle) and deposition (particle to mesh) keep the scheme consistent
+  \item Simple projection does not satisfy the continuity equation:
+\end{itemize}
+\[\partial_{t} \rho+\nabla \cdot \mathbf{J}=0\]
+\begin{keybox}
+A charge-conserving current deposition is needed: \textbf{Esirkepov's method} (the principle is to build $\mathbf J$ from the particle displacement so that continuity holds exactly; details not studied yet)
+\end{keybox}
+\end{frame}

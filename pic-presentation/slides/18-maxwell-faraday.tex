@@ -1,0 +1,27 @@
+% Slide 18: maxwell-faraday
+\begin{frame}{Maxwell-Faraday: advance $\mathbf B$ from $n-\tfrac12$ to $n+\tfrac12$}
+\begin{columns}[T]
+\begin{column}{0.4\textwidth}
+\begin{keybox}
+\textbf{Continuous}
+\[\partial_t\mathbf B=-\nabla\times\mathbf E\]
+\[\partial_tB_x=-(\partial_yE_z-\partial_zE_y)\]
+\end{keybox}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{keybox}
+\textbf{Discrete}
+\[(\mathbb D_t B_x)|^{n}_{i,j+\frac12,k+\frac12} = -(\mathbb D_yE_z-\mathbb D_zE_y)|^{n}_{i,j+\frac12,k+\frac12}\]
+\end{keybox}
+\end{column}
+\end{columns}
+\small
+\begin{itemize}
+  \item similarly for $y,z$
+  \item Update at every $\mathbf B$ mesh point:
+\end{itemize}
+\[\mathbf B|^{n+\frac12}=\mathbf B|^{n-\frac12}+\Delta t_{\rm sim}\,(\mathbb D_t\mathbf B)|^{n}\]
+\begin{itemize}
+  \item Needs only $\mathbf E$ at $n$
+\end{itemize}
+\end{frame}

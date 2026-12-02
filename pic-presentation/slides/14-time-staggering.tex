@@ -1,0 +1,10 @@
+% Slide 14: time-staggering
+\begin{frame}{Staggering in time}
+\begin{itemize}
+  \item $\mathbf E$ (and $\rho$) known at integer steps $n\,\Delta t_{\rm sim}$
+  \item $\mathbf B$ and $\mathbf J$ known at half steps $\left(n+\tfrac12\right)\Delta t_{\rm sim}$
+  \item reason: $\partial_t\mathbf E$ depends on $\mathbf B$ and $\mathbf J$, and $\partial_t\mathbf B$ depends only on $\mathbf E$
+  \item particles follow the same pattern: $\boldsymbol p_\ell$ at $n\pm\tfrac12$, $\boldsymbol r_\ell$ at $n$
+  \item the size of the time step is bounded by the mesh size: see the CFL condition
+\end{itemize}
+\end{frame}

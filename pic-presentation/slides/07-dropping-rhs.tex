@@ -1,0 +1,17 @@
+% Slide 7: dropping-rhs
+\begin{frame}{Why can the right-hand side be dropped?}
+\small
+Split each quantity into a smooth mean and a fluctuation:
+\[\mathcal N_s=f_s+\delta\mathcal N_s,\qquad \mathbf E^m=\mathbf E^m_{(0)}+\delta\mathbf E,\qquad \mathbf B^m=\mathbf B^m_{(0)}+\delta\mathbf B\]
+Averaging the Klimontovich equation gives:
+\[
+\partial_t f_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r} f_s+q_s\left[\mathbf E^m_{(0)}+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m_{(0)}\right]\cdot\nabla_{\boldsymbol p} f_s=
+\underbrace{-q_s\Big\langle\Big[\delta\mathbf E+\frac{\boldsymbol p}{m_s\gamma}\times\delta\mathbf B\Big]\cdot\nabla_{\boldsymbol p}\,\delta\mathcal N_s\Big\rangle}_{\text{collision term}}
+\]
+\begin{itemize}
+  \item The right-hand side is a \textbf{collision term}: correlations between the field fluctuations (close-range kicks from nearby particles) and the density fluctuations
+  \item The average of $\delta\mathbf E$ alone and of $\delta\mathcal N_s$ alone vanish, but the average of their \textbf{product} does not: the information removed by averaging comes back through this term
+  \item It depends on the fluctuations, which $f_s$ alone does not determine: the averaged equation is \textbf{not closed}
+  \item Averaging alone does not give Vlasov: \textbf{Vlasov = averaging + neglecting this term}, an approximation valid under the conditions below
+\end{itemize}
+\end{frame}

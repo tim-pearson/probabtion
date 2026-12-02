@@ -1,0 +1,31 @@
+% Slide 2: introduction
+\begin{frame}{Introduction}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Why a kinetic description?}
+\begin{itemize}
+  \item Laser-plasma interaction, particle acceleration, astrophysical plasmas
+  \item Collisionless, relativistic, far from equilibrium
+  \item Fluid models miss non-Maxwellian distributions and particle trapping
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{What this talk covers}
+\begin{enumerate}
+  \item The physical model: from the exact $N$-body description to Vlasov-Maxwell
+  \item The numerical representation: macroparticles and shape factors
+  \item The PIC algorithm: gather, push, deposit, Maxwell solver
+  \item Stability and limits of the method
+\end{enumerate}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+\begin{keybox}
+\textbf{Key message}
+\begin{itemize}
+  \item PIC is a numerical method that samples the Vlasov-Maxwell system with macroparticles
+  \item It is not an exact solution of Vlasov, nor of the $N$-body problem
+  \item Goal: build the foundations needed to work on Smilei
+\end{itemize}
+\end{keybox}
+\end{frame}

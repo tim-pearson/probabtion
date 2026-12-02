@@ -1,0 +1,13 @@
+% Slide 9: macroparticles
+\begin{frame}{Macroparticles and shape functions}
+PIC \textbf{samples} the Vlasov distribution with macroparticles:
+\[f_s(\boldsymbol r,\boldsymbol p,t)\approx\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))\]
+\begin{itemize}
+  \item $w_\ell$: statistical weight (number of real particles represented)
+  \item $\mathcal S_\alpha$: shape factor of order $\alpha$ (finite spatial extent of the macroparticle)
+  \item momentum stays a delta; only space is spread
+  \item the sum approximates $f_s$ only in the weak sense (integrated against smooth functions such as $\rho,\mathbf J$)
+  \item one PIC run is \textbf{one} noisy realization of this sampling, not an ensemble average
+  \item this step is numerical, separate from the physical approximation of the previous slides
+\end{itemize}
+\end{frame}

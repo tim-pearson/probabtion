@@ -1,0 +1,29 @@
+% Slide 25: conclusion
+\begin{frame}{Conclusion}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{What PIC solves, and what it does not}
+\begin{itemize}\small
+  \item PIC is a numerical method for the collisionless Vlasov-Maxwell model: macroparticles follow the characteristics, fields live on the Yee mesh
+  \item It approaches Vlasov-Maxwell for many macroparticles and small $\Delta x,\Delta t$
+  \item At finite resolution it carries numerical noise and numerical collisionality, which decrease with more macroparticles per Debye sphere
+  \item Vlasov itself is a physical approximation of the exact $N$-body description (Klimontovich), valid when $n_e\lambda_D^3\gg1$
+  \item The two descriptions are different in nature: single realization with all scales versus smooth statistical average
+  \item Physical collisions are not included by default (separate Monte Carlo module in Smilei)
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\textbf{Numerical constraints to remember}
+\begin{itemize}\small
+  \item CFL: $c\,\Delta t<\Delta x/\sqrt d$
+  \item Resolve $\lambda_D$ and $1/\omega_p$ with $\Delta x$ and $\Delta t$
+  \item Charge-conserving current deposition (Esirkepov) keeps Gauss's law satisfied
+\end{itemize}
+\textbf{Next steps}
+\begin{itemize}\small
+  \item Smilei v6 / Kokkos: where the cost sits (gather, push, deposit) and how it maps to vectorization and GPUs
+  \item My work: vectorized interpolation kernels
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

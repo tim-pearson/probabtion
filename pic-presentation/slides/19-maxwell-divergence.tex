@@ -1,0 +1,43 @@
+% Slide 19: maxwell-divergence
+\begin{frame}{Maxwell-Thomson and Maxwell-Gauss}
+\textbf{Maxwell-Thomson:} $\nabla\cdot\mathbf B=0$ is preserved
+\begin{columns}[T]
+\begin{column}{0.3\textwidth}
+\begin{keybox}
+\[\nabla\cdot\mathbf B=0\]
+\end{keybox}
+\end{column}
+\begin{column}{0.68\textwidth}
+\begin{keybox}
+\small
+\[(\mathbb D_xB_x+\mathbb D_yB_y+\mathbb D_zB_z)|^{n+\frac12}=(\mathbb D_xB_x+\mathbb D_yB_y+\mathbb D_zB_z)|^{n-\frac12}\]
+\end{keybox}
+\end{column}
+\end{columns}
+\small
+\begin{itemize}
+  \item The discrete divergence of a discrete curl is exactly zero, so the divergence never changes
+  \item If $\nabla\cdot\mathbf B=0$ initially, it stays zero at all times (to round-off)
+\end{itemize}
+\normalsize
+\textbf{Maxwell-Gauss:} $\nabla\cdot\mathbf E=\rho/\varepsilon_0$
+\begin{columns}[T]
+\begin{column}{0.3\textwidth}
+\begin{keybox}
+\[\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0}\]
+\end{keybox}
+\end{column}
+\begin{column}{0.68\textwidth}
+\begin{keybox}
+\small
+\[(\mathbb D_xE_x+\mathbb D_yE_y+\mathbb D_zE_z)|^{n}_{i,j,k}-\frac{\rho|^{n}_{i,j,k}}{\varepsilon_0}=0\]
+\end{keybox}
+\end{column}
+\end{columns}
+\small
+\begin{itemize}
+  \item Not solved explicitly
+  \item Preserved in time if it holds at $t=0$ and the deposited $\rho,\mathbf J$ satisfy the discrete continuity equation $\partial_t\rho+\nabla\cdot\mathbf J=0$
+  \item Hence the current deposition must be built to conserve charge (Esirkepov)
+\end{itemize}
+\end{frame}

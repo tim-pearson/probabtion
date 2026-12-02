@@ -1,0 +1,21 @@
+% Slide 13: leapfrog
+\begin{frame}{Leap-frog scheme}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\small
+For a field obeying
+\[\frac{\partial^2 \mathrm F}{\partial\xi^2}=A(\mathrm F)\]
+the derivative and the field are advanced alternately, offset by half a step:
+\[\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}=\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n-\frac12}+A(\mathrm F^n)\,\Delta\xi\]
+\[\mathrm F^{n+1}=\mathrm F^n+\left.\frac{\Delta \mathrm F}{\Delta\xi}\right|^{n+\frac12}\Delta\xi\]
+\begin{itemize}
+  \item centered, second-order scheme (better than classical Euler)
+  \item used for both the fields (FDTD) and the particle motion
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio]{leapfrog.png}
+\end{column}
+\end{columns}
+\end{frame}

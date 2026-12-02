@@ -1,0 +1,27 @@
+% Slide 17: maxwell-ampere
+\begin{frame}{Maxwell-Amp\`ere: advance $\mathbf E$ from $n$ to $n+1$}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{keybox}
+\textbf{Continuous}
+\[\frac{1}{c^2}\partial_t\mathbf E=\nabla\times\mathbf B-\mu_0\mathbf J\]
+\[\frac{1}{c^2}\partial_t E_x=\partial_yB_z-\partial_zB_y-\mu_0J_x\]
+\end{keybox}
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{keybox}
+\textbf{Discrete}
+\[\tfrac{1}{c^2}(\mathbb D_t E_x)|^{n+\frac12}_{i+\frac12,j,k} = (\mathbb D_yB_z-\mathbb D_zB_y-\mu_0J_x)|^{n+\frac12}_{i+\frac12,j,k}\]
+\end{keybox}
+\end{column}
+\end{columns}
+\small
+\begin{itemize}
+  \item similarly for $y,z$: move the half spatial index to $j,k$ respectively and the $\mathbb D, B$ subscripts according to the curl operator
+  \item Update at every $\mathbf E$ mesh point:
+\end{itemize}
+\[\mathbf E|^{n+1}=\mathbf E|^{n}+\Delta t_{\rm sim}\,(\mathbb D_t\mathbf E)|^{n+\frac12}\]
+\begin{itemize}
+  \item Needs $\mathbf B$ and $\mathbf J$ at $n+\tfrac12$ (this is why they are staggered in time)
+\end{itemize}
+\end{frame}
