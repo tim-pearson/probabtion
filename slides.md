@@ -4,7 +4,6 @@
 1. The physical model: from the exact $N$-body description to Vlasov-Maxwell
 2. The numerical representation: macroparticles and shape factors
 3. The PIC algorithm: gather, push, deposit, Maxwell solver
-4. Stability and limits of the method
 
 ## Key message
 - PIC is a numerical method that samples $f_s$ with macroparticles following the Vlasov-Maxwell characteristics
@@ -155,6 +154,7 @@ $$\mathbf E(\boldsymbol r_\ell)\approx\sum_{i,j,k}\mathbf E\big|_{i,j,k}\;\Delta
 - $\Delta V\,\mathcal S_\alpha$: dimensionless weights that sum to 1 (whereas $\mathcal S_\alpha$ itself has units of 1/volume)
 - $\mathcal S_\alpha=0$ outside a small support, so the sum is not over the whole grid
 - Example (1D, $\alpha=1$): particle 30% of the way from $i$ to $i+1$ gives $E=0.7\,E_i+0.3\,E_{i+1}$
+- A spatial filter is not an ensemble average: macroparticle noise at scales above the cell is not removed
 
 ## Same shape for charge and current projection
 $$\rho(\boldsymbol r,t)=\sum_\ell q_\ell\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell),\qquad \mathbf J(\boldsymbol r,t)=\sum_\ell\frac{q_\ell\boldsymbol p_\ell}{m_\ell\gamma_\ell}\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell)$$
@@ -328,7 +328,8 @@ Known at the start of iteration $n$: $\boldsymbol r^{n}$, $\boldsymbol p^{n-\fra
 - PIC is a numerical method for the collisionless Vlasov-Maxwell model: macroparticles follow the characteristics, fields live on the Yee mesh
 - It approaches Vlasov-Maxwell for many macroparticles and small $\Delta x,\Delta t$
 - At finite resolution it carries numerical noise and numerical collisionality, which decrease with more macroparticles per Debye sphere
-- Vlasov itself is a physical approximation of the exact $N$-body description (Klimontovich), valid when $n_e\lambda_D^3\gg1$
+- Vlasov itself is a physical approximation of the exact $N$-body description (Klimontovich), valid when $n_e\lambda_D^3\gg1$ and $\nu_cT_{\rm sim}\ll1$
+- A PIC run is itself a Klimontovich-like system of macroparticles, hence the numerical noise and collisionality
 - The two descriptions are different in nature: single realization with all scales versus smooth statistical average
 - Physical collisions are not included by default (separate Monte Carlo module in Smilei)
 
