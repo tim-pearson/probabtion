@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.17)  2 DEC 2026 14:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.17)  2 DEC 2026 15:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -922,13 +922,13 @@ Dictionary: translator-theorem-dictionary, Language: English
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/cm-super/cm-super-t1.enc}]) (./slides/02-introduction.tex
-LaTeX Font Info:    Trying to load font information for U+msa on input line 31.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 24.
 
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 31.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 24.
 
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -938,122 +938,108 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ])
 (./slides/03-klimontovich.tex
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 14.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 11.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 14.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 11.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 14.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 11.
 
 
 LaTeX Font Warning: Font shape `T1/cmss/b/n' undefined
-(Font)              using `T1/cmss/m/n' instead on input line 14.
+(Font)              using `T1/cmss/m/n' instead on input line 11.
 
 
 LaTeX Font Warning: Font shape `T1/cmss/b/it' undefined
-(Font)              using `T1/cmss/b/n' instead on input line 14.
+(Font)              using `T1/cmss/b/n' instead on input line 11.
 
 [3
 
-]) (./slides/04-vlasov.tex [4
+]) (./slides/04-vlasov.tex
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 31.
+ [4
 
 ]) (./slides/05-kinds-of-description.tex
 [5
 
 ]) (./slides/06-figure.tex
-<../images/kinetic-to-pic.png, id=72, 681.29532pt x 603.75563pt>
+<../images/kinetic-to-pic.png, id=80, 681.29532pt x 603.75563pt>
 File: ../images/kinetic-to-pic.png Graphic file (type png)
 <use ../images/kinetic-to-pic.png>
-Package pdftex.def Info: ../images/kinetic-to-pic.png  used on input line 33.
+Package pdftex.def Info: ../images/kinetic-to-pic.png  used on input line 21.
 (pdftex.def)             Requested size: 187.73624pt x 166.36957pt.
+ [6
 
-Overfull \vbox (2.83054pt too high) detected at line 33
- []
-
-[6
-
- <../images/kinetic-to-pic.png>]) (./slides/07-dropping-rhs.tex [7
-
-])
-(./slides/08-negligible-collisions.tex [8
-
-]) (./slides/09-macroparticles.tex
+ <../images/kinetic-to-pic.png>])
+(./slides/07-macroparticles.tex
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 13.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 9.
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 13.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 9.
+ [7
 
-[9
-
-]) (./slides/10-shape-factor.tex
-<../images/shape_func.png, id=108, 853.1875pt x 704.6325pt>
+]) (./slides/08-shape-factor.tex
+<../images/shape_func.png, id=97, 853.1875pt x 704.6325pt>
 File: ../images/shape_func.png Graphic file (type png)
 <use ../images/shape_func.png>
-Package pdftex.def Info: ../images/shape_func.png  used on input line 26.
-(pdftex.def)             Requested size: 174.09741pt x 143.78398pt.
- [10
+Package pdftex.def Info: ../images/shape_func.png  used on input line 16.
+(pdftex.def)             Requested size: 165.38799pt x 136.59102pt.
+ [8
 
- <../images/shape_func.png>])
-(./slides/11-gather.tex [11
+ <../images/shape_func.png>]) (./slides/09-gather.tex [9
 
-]) (./slides/12-deposit.tex [12
+]) (./slides/10-deposit.tex
+[10
 
-])
-(./slides/13-leapfrog.tex
-<../images/leapfrog.png, id=125, 364.36125pt x 202.7575pt>
+]) (./slides/11-leapfrog.tex
+<../images/leapfrog.png, id=114, 364.36125pt x 202.7575pt>
 File: ../images/leapfrog.png Graphic file (type png)
 <use ../images/leapfrog.png>
-Package pdftex.def Info: ../images/leapfrog.png  used on input line 21.
-(pdftex.def)             Requested size: 174.09637pt x 96.88007pt.
- [13
+Package pdftex.def Info: ../images/leapfrog.png  used on input line 23.
+(pdftex.def)             Requested size: 165.39545pt x 92.03824pt.
+ [11
 
  <../images/leapfrog.png>])
-(./slides/14-time-staggering.tex [14
-
-]) (./slides/15-yee-lattice.tex
-<../images/yee-grid.png, id=139, 1170.3725pt x 774.895pt>
+(./slides/12-yee-lattice.tex
+<../images/yee-grid.png, id=121, 1170.3725pt x 774.895pt>
 File: ../images/yee-grid.png Graphic file (type png)
 <use ../images/yee-grid.png>
-Package pdftex.def Info: ../images/yee-grid.png  used on input line 18.
-(pdftex.def)             Requested size: 200.21078pt x 132.55807pt.
- [15
+Package pdftex.def Info: ../images/yee-grid.png  used on input line 16.
+(pdftex.def)             Requested size: 217.62274pt x 144.08641pt.
+ [12
 
- <../images/yee-grid.png>]) (./slides/16-numerical-derivatives.tex [16
-
-])
-(./slides/17-maxwell-ampere.tex [17
-
-]) (./slides/18-maxwell-faraday.tex [18
+ <../images/yee-grid.png>])
+(./slides/13-numerical-derivatives.tex [13
 
 ])
-(./slides/19-maxwell-divergence.tex [19
-
-]) (./slides/20-cfl.tex [20
+(./slides/14-maxwell-ampere-faraday.tex [14
 
 ])
-(./slides/21-boris-idea.tex
-<../images/boris-pusher.png, id=175, 764.8575pt x 714.67pt>
+(./slides/15-maxwell-divergence.tex [15
+
+]) (./slides/16-cfl.tex [16
+
+])
+(./slides/17-boris-idea.tex [17
+
+]) (./slides/18-boris-pusher.tex
+<../images/boris-pusher.png, id=159, 764.8575pt x 714.67pt>
 File: ../images/boris-pusher.png Graphic file (type png)
 <use ../images/boris-pusher.png>
-Package pdftex.def Info: ../images/boris-pusher.png  used on input line 19.
-(pdftex.def)             Requested size: 162.35208pt x 151.69905pt.
- [21
+Package pdftex.def Info: ../images/boris-pusher.png  used on input line 25.
+(pdftex.def)             Requested size: 147.9737pt x 138.26413pt.
+ [18
 
- <../images/boris-pusher.png>])
-(./slides/22-boris-steps.tex [22
-
-]) (./slides/23-boris-position.tex [23
-
-])
-(./slides/24-pic-loop.tex
-<../images/pic-loop.png, id=192, 1509.64pt x 788.9475pt>
+ <../images/boris-pusher.png>]) (./slides/19-pic-loop.tex
+<../images/pic-loop.png, id=165, 1509.64pt x 788.9475pt>
 File: ../images/pic-loop.png Graphic file (type png)
 <use ../images/pic-loop.png>
-Package pdftex.def Info: ../images/pic-loop.png  used on input line 27.
-(pdftex.def)             Requested size: 165.39288pt x 86.43538pt.
- [24
+Package pdftex.def Info: ../images/pic-loop.png  used on input line 17.
+(pdftex.def)             Requested size: 278.5419pt x 145.56776pt.
+ [19
 
  <../images/pic-loop.png>])
-(./slides/25-conclusion.tex [25
+(./slides/20-conclusion.tex [20
 
 ])
 \tf@nav=\write6
@@ -1078,47 +1064,49 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 27567 strings out of 469515
- 555573 string characters out of 5470806
+ 27518 strings out of 469515
+ 554318 string characters out of 5470806
  921586 words of memory out of 5000000
- 55541 multiletter control sequences out of 15000+600000
- 664014 words of font info for 126 fonts, out of 8000000 for 9000
+ 55516 multiletter control sequences out of 15000+600000
+ 665083 words of font info for 128 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 101i,16n,107p,379b,979s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,18n,107p,379b,979s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
-texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/
-cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></
-usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf
--dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texmf-dist/fonts/ty
-pe1/public/amsfonts/cm/cmss12.pfb></usr/share/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmss8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.
-pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/shar
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
-msy9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-</usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/tex
-mf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf-dist/fonts/t
-ype1/public/cm-super/sfrm0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-
-super/sfsi0600.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsi0700.
-pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsi0800.pfb></usr/share
-/texmf-dist/fonts/type1/public/cm-super/sfsi0900.pfb></usr/share/texmf-dist/fon
-ts/type1/public/cm-super/sfsi1000.pfb></usr/share/texmf-dist/fonts/type1/public
-/cm-super/sfsi1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss0
-500.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb></usr/s
-hare/texmf-dist/fonts/type1/public/cm-super/sfss0700.pfb></usr/share/texmf-dist
-/fonts/type1/public/cm-super/sfss0800.pfb></usr/share/texmf-dist/fonts/type1/pu
-blic/cm-super/sfss0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/s
-fss1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss1200.pfb></u
-sr/share/texmf-dist/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf-
-dist/fonts/type1/public/cm-super/sfsx0900.pfb></usr/share/texmf-dist/fonts/type
-1/public/cm-super/sfsx1000.pfb>
-Output written on main.pdf (25 pages, 1648466 bytes).
+texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texmf-dist
+/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.p
+fb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmss12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mss8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/
+share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><
+/usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf-dist/fo
+nts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/cm-super/sfrm0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsi
+0600.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsi0700.pfb></usr/
+share/texmf-dist/fonts/type1/public/cm-super/sfsi0800.pfb></usr/share/texmf-dis
+t/fonts/type1/public/cm-super/sfsi0900.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/cm-super/sfsi1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/
+sfsi1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss0500.pfb></
+usr/share/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb></usr/share/texmf
+-dist/fonts/type1/public/cm-super/sfss0700.pfb></usr/share/texmf-dist/fonts/typ
+e1/public/cm-super/sfss0800.pfb></usr/share/texmf-dist/fonts/type1/public/cm-su
+per/sfss0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss1000.pf
+b></usr/share/texmf-dist/fonts/type1/public/cm-super/sfss1200.pfb></usr/share/t
+exmf-dist/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf-dist/fonts
+/type1/public/cm-super/sfsx0800.pfb></usr/share/texmf-dist/fonts/type1/public/c
+m-super/sfsx0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfsx100
+0.pfb>
+Output written on main.pdf (20 pages, 1644045 bytes).
 PDF statistics:
- 366 PDF objects out of 1000 (max. 8388607)
- 243 compressed objects within 3 object streams
- 51 named destinations out of 1000 (max. 500000)
+ 348 PDF objects out of 1000 (max. 8388607)
+ 226 compressed objects within 3 object streams
+ 41 named destinations out of 1000 (max. 500000)
  121 words of extra memory for PDF output out of 10000 (max. 10000000)
 

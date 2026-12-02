@@ -1,0 +1,17 @@
+% Slide 19: pic-loop
+\begin{frame}{The PIC loop (one iteration $\Delta t$)}
+\begin{columns}[c]
+\begin{column}{0.64\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{pic-loop.png}
+\end{column}
+\begin{column}{0.34\textwidth}
+\begin{enumerate}
+  \item Interpolate $\mathbf E,\mathbf B$ to the particles
+  \item Solve the equations of motion at the particles
+  \item Project $\mathbf J$ (and $\rho$) onto the grid
+  \item Solve Maxwell's equations on the grid
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}

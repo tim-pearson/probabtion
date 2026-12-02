@@ -1,14 +1,11 @@
 % Slide 3: klimontovich
-\begin{frame}{Klimontovich (exact, discrete)}
+\begin{frame}{Klimontovich: exact, particle-based}
 \small
 \[\mathcal N_s(\boldsymbol r,\boldsymbol p,t)=\sum_{i}\delta\big(\boldsymbol r-\boldsymbol r_i(t)\big)\,\delta\big(\boldsymbol p-\boldsymbol p_i(t)\big)\]
-\[\partial_t \mathcal N_s+\frac{\boldsymbol p}{m_s\gamma}\cdot\nabla_{\boldsymbol r}\mathcal N_s+q_s\left[\mathbf E^m+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m\right]\cdot\nabla_{\boldsymbol p}\mathcal N_s=0 .\]
+\[\partial_t \mathcal N_s+\underbrace{\frac{\boldsymbol p}{m_s\gamma}}_{\text{velocity}}\cdot\nabla_{\boldsymbol r}\mathcal N_s+\underbrace{q_s\left[\mathbf E^m+\frac{\boldsymbol p}{m_s\gamma}\times\mathbf B^m\right]}_{\text{force }d\boldsymbol p/dt}\cdot\nabla_{\boldsymbol p}\mathcal N_s=0\]
+\[\rho=\sum_s q_s\int\mathcal N_s\,d^3p , \qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p\]
 \begin{itemize}
-  \item where $\mathbf E^m,\mathbf B^m$ are full microscopic fields
-  \item they are sourced by exact:
-\end{itemize}
-\[\rho=\sum_s q_s\int\mathcal N_s\,d^3p , \quad \mathbf J=\sum_s q_s\int \frac{\boldsymbol p}{m_s\gamma}\mathcal N_s\,d^3p\]
-\begin{itemize}
-  \item exact description of \textbf{one} microscopic configuration, at all scales (including the fine, high-frequency structure of individual particles)
+  \item $\mathbf E^m,\mathbf B^m$: microscopic fields, sourced by the exact $\rho,\mathbf J$
+  \item Includes high frequencies
 \end{itemize}
 \end{frame}

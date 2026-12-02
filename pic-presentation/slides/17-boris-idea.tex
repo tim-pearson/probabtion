@@ -1,0 +1,17 @@
+% Slide 17: boris-idea
+\begin{frame}{Boris pusher: the idea}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\[\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}{m_\ell\gamma_\ell}\times\mathbf B\right]\]
+\begin{keybox}
+\textbf{Explicit Euler, $\mathbf E=0$:}
+\[\boldsymbol p_\ell^{\,n+1}=\boldsymbol p_\ell^{\,n}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n}}{m_\ell\gamma_\ell^{\,n}}\times\mathbf B\]
+\[|\boldsymbol p_\ell^{\,n+1}|^2=|\boldsymbol p_\ell^{\,n}|^2+\left|q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n}}{m_\ell\gamma_\ell^{\,n}}\times\mathbf B\right|^2>|\boldsymbol p_\ell^{\,n}|^2\]
+The cross term vanishes ($\boldsymbol p\cdot(\boldsymbol p\times\mathbf B)=0$): the particle gains energy from $\mathbf B$, which is impossible
+\end{keybox}
+\begin{itemize}
+  \item Translation (by $\mathbf E$) and rotation (by $\mathbf B$) do not commute
+  \item Boris: half translation, full rotation, half translation
+  \item $\mathbf B$ does no work, so $|\boldsymbol p|$ is conserved by the rotation
+\end{itemize}
+\end{frame}

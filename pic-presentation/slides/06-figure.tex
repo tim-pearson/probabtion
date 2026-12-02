@@ -1,33 +1,21 @@
 % Slide 6: figure
-\begin{frame}{From Vlasov to PIC: two numerical representations}
+\begin{frame}{From Vlasov to PIC}
 \begin{columns}[T]
-\begin{column}{0.55\textwidth}
+\begin{column}{0.6\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{kinetic-to-pic.png}
 \end{column}
-\begin{column}{0.43\textwidth}
-\small
+\begin{column}{0.38\textwidth}
 \begin{itemize}
-  \item \textbf{a}: smooth target distribution
-  \item \textbf{a$\to$c}:
-  \begin{itemize}
-    \item store one value per cell
-    \item cells everywhere in phase space (expensive)
-  \end{itemize}
-  \item \textbf{a$\to$b}:
-  \begin{itemize}
-    \item finite set of sampled macro particles (noisy)
-    \item small squares are the shape factors (finite size, not infinitely sharp)
-  \end{itemize}
-  \item \textbf{b$\to$d}:
-  \begin{itemize}
-    \item weighting and shape factors lock particles onto grid values
-  \end{itemize}
+  \item \textbf{a}: smooth target
+  \item \textbf{a$\to$c}: grid sampling (one value per cell)
+  \item \textbf{a$\to$b}: macroparticle sampling (noisy)
+  \item \textbf{b$\to$d}: weighting onto the grid
 \end{itemize}
 \end{column}
 \end{columns}
-\vspace{0.2em}
+\vspace{0.3em}
 \begin{keybox}\small
-PIC reaches closer to the initial smooth target distribution as we increase the number of macro particles and grid elements but with far fewer degrees of freedom
+More macroparticles and finer grid: closer to the target, with far fewer degrees of freedom
 \end{keybox}
 \end{frame}

@@ -1,9 +1,8 @@
-% Slide 16: numerical-derivatives
+% Slide 13: numerical-derivatives
 \begin{frame}{Numerical derivatives}
 \[\left.(\mathbb D_t F)\right|^{n}\equiv\frac{F^{n+\frac12}-F^{n-\frac12}}{\Delta t_{\rm sim}},\qquad \left.(\mathbb D_x F)\right|_{i,j,k}\equiv\frac{F_{i+\frac12,j,k}-F_{i-\frac12,j,k}}{\Delta x}\]
 \begin{itemize}
   \item $\mathbb D_y,\mathbb D_z$ defined the same way
-  \item centered differences: each derivative lands exactly on the position of the field it updates
-  \item $F|^{n}_{i,j,k}$: component of $F$ at cell $(i,j,k)$ and step $n$ (indices may be integer or half-integer, depending on where the component lives on the Yee mesh)
+  \item Centered differences: each derivative lands on the field it updates
 \end{itemize}
 \end{frame}

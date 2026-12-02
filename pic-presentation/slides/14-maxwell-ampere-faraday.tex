@@ -1,0 +1,33 @@
+% Slide 14: maxwell-ampere-faraday
+\begin{frame}{Maxwell-Amp\`ere and Maxwell-Faraday}
+\small
+\textbf{Amp\`ere:} $\mathbf E^{n}\to\mathbf E^{n+1}$
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{keybox}
+\[\frac{1}{c^2}\partial_t\mathbf E=\nabla\times\mathbf B-\mu_0\mathbf J\]
+\end{keybox}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{keybox}
+\[\tfrac{1}{c^2}(\mathbb D_t E_x)|^{n+\frac12}_{i+\frac12,j,k} = (\mathbb D_yB_z-\mathbb D_zB_y-\mu_0J_x)|^{n+\frac12}_{i+\frac12,j,k}\]
+\end{keybox}
+\end{column}
+\end{columns}
+\textbf{Faraday:} $\mathbf B^{n-\frac12}\to\mathbf B^{n+\frac12}$
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{keybox}
+\[\partial_t\mathbf B=-\nabla\times\mathbf E\]
+\end{keybox}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{keybox}
+\[(\mathbb D_t B_x)|^{n}_{i,j+\frac12,k+\frac12} = -(\mathbb D_yE_z-\mathbb D_zE_y)|^{n}_{i,j+\frac12,k+\frac12}\]
+\end{keybox}
+\end{column}
+\end{columns}
+\begin{itemize}
+  \item Same pattern for $y,z$; $\mathbf B,\mathbf J$ at $n+\tfrac12$ drive $\mathbf E$, only $\mathbf E$ drives $\mathbf B$
+\end{itemize}
+\end{frame}

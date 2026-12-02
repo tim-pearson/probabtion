@@ -1,0 +1,10 @@
+% Slide 16: cfl
+\begin{frame}{CFL condition}
+\[c\,\Delta t_{\rm sim}<\sqrt{\frac{1}{\Delta x^{-2}+\Delta y^{-2}+\Delta z^{-2}}}\]
+\begin{itemize}
+  \item Light must not cross more than about one cell per iteration
+  \item 1D: $c\,\Delta t_{\rm sim}<\Delta x$
+  \item If violated, numerical modes grow exponentially
+  \item Since $v<c$, a macroparticle moves less than one cell per iteration
+\end{itemize}
+\end{frame}

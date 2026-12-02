@@ -1,0 +1,25 @@
+% Slide 18: boris-pusher
+\begin{frame}{Boris pusher: kicks, rotation, position}
+\begin{columns}[c]
+\begin{column}{0.64\textwidth}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{align*}
+\boldsymbol p_\ell^{\,n-}&=\boldsymbol p_\ell^{\,n-\frac12}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n\\
+\boldsymbol p_\ell^{\,n+}&=\boldsymbol p_\ell^{\,n-}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n+}+\boldsymbol p_\ell^{\,n-}}{2\,m_\ell\,\gamma_\ell^{\,n}}\times\mathbf B^n\\
+\boldsymbol p_\ell^{\,n+\frac12}&=\boldsymbol p_\ell^{\,n+}+\frac{\Delta t_{\rm sim}}{2}\,q_\ell\,\mathbf E^n
+\end{align*}
+\begin{align*}
+(\mathbb D_t\boldsymbol r_\ell)|^{n+\frac12}&=\frac{\boldsymbol p_\ell^{\,n+\frac12}}{m_\ell\,\gamma_\ell^{\,n+\frac12}}\\
+\boldsymbol r_\ell^{\,n+1}&=\boldsymbol r_\ell^{\,n}+\Delta t_{\rm sim}\,(\mathbb D_t\boldsymbol r_\ell)|^{n+\frac12}
+\end{align*}
+\begin{itemize}
+  \item Rotation is implicit; a few extra steps make it explicit
+\end{itemize}
+\end{column}
+\begin{column}{0.34\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{boris-pusher.png}
+\end{column}
+\end{columns}
+\end{frame}
