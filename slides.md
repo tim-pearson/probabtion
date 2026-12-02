@@ -276,6 +276,9 @@ $$\frac{d\boldsymbol p_\ell}{dt}=q_\ell\left[\mathbf E+\frac{\boldsymbol p_\ell}
 - Boris idea: half translation, full rotation, half translation
 - Input: $\boldsymbol p_\ell^{\,n-\frac12}$ and fields $\mathbf E^n,\mathbf B^n$ interpolated at $\boldsymbol r_\ell^{\,n}$
 - Why not a simple explicit Euler step? It does not conserve $|\boldsymbol p|$ in a magnetic field
+  * Euler with $\mathbf E=0$: $\boldsymbol p^{n+1}=\boldsymbol p^n+\Delta\boldsymbol p$, $\Delta\boldsymbol p=q\Delta t\,\frac{\boldsymbol p^n}{m\gamma^n}\times\mathbf B$
+  * $|\boldsymbol p^{n+1}|^2=|\boldsymbol p^n|^2+2\,\boldsymbol p^n\cdot\Delta\boldsymbol p+|\Delta\boldsymbol p|^2$; the mixed term is zero since $\Delta\boldsymbol p\perp\boldsymbol p^n$ (here "cross term" means the mixed term of the square, not the cross product)
+  * so $|\boldsymbol p^{n+1}|^2=|\boldsymbol p^n|^2+|\Delta\boldsymbol p|^2>|\boldsymbol p^n|^2$ (Pythagoras): the particle spirals outward and gains energy, although $\mathbf B$ does no work
 
 
 ![](./images/boris-pusher.png)

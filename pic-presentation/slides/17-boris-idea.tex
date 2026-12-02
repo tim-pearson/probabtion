@@ -7,7 +7,7 @@
 \textbf{Explicit Euler, $\mathbf E=0$:}
 \[\boldsymbol p_\ell^{\,n+1}=\boldsymbol p_\ell^{\,n}+q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n}}{m_\ell\gamma_\ell^{\,n}}\times\mathbf B\]
 \[|\boldsymbol p_\ell^{\,n+1}|^2=|\boldsymbol p_\ell^{\,n}|^2+\left|q_\ell\,\Delta t_{\rm sim}\,\frac{\boldsymbol p_\ell^{\,n}}{m_\ell\gamma_\ell^{\,n}}\times\mathbf B\right|^2>|\boldsymbol p_\ell^{\,n}|^2\]
-The cross term vanishes ($\boldsymbol p\cdot(\boldsymbol p\times\mathbf B)=0$): the particle gains energy from $\mathbf B$, which is impossible
+Expanding $|\boldsymbol p+\Delta\boldsymbol p|^2$: the mixed term $2\,\boldsymbol p\cdot\Delta\boldsymbol p=0$ since $\Delta\boldsymbol p\perp\boldsymbol p$, leaving $|\boldsymbol p|^2+|\Delta\boldsymbol p|^2$: $|\boldsymbol p|$ (and the energy) grows every step, although $\mathbf B$ does no work
 \end{keybox}
 \begin{itemize}
   \item Translation (by $\mathbf E$) and rotation (by $\mathbf B$) do not commute
