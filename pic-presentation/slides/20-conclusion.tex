@@ -1,11 +1,9 @@
 % Slide 20: conclusion
 \begin{frame}{Conclusion}
 \begin{itemize}
-  \item PIC: numerical method for the collisionless Vlasov-Maxwell model, using macroparticles and a Yee mesh
-  \item Vlasov is itself a physical approximation of the exact $N$-body (Klimontovich) description, valid for $n_e\lambda_D^3\gg1$ and $\nu_cT_{\rm sim}\ll1$
-  \item The two descriptions differ in nature: one realization with all scales versus a smooth average
-  \item A PIC run is itself a Klimontovich-like system of macroparticles: numerical noise and numerical collisions, decreasing with more macroparticles per Debye sphere
-  \item Physical collisions are not included by default (separate Monte Carlo module in Smilei)
-  \item Constraints: CFL, resolving $\lambda_D$ and $1/\omega_p$, charge-conserving deposition
+  \item Klimontovich: exact, one realization, all scales
+  \item Vlasov: smooth average, valid if $n_e\lambda_D^3\gg1$ and collisions are slow
+  \item PIC: samples Vlasov with macroparticles on a Yee mesh; noisy, converges with more macroparticles
+  \item Constraints: CFL, resolve $\lambda_D$ and $1/\omega_p$, charge-conserving deposition
 \end{itemize}
 \end{frame}

@@ -150,7 +150,8 @@ $$\mathcal S_\alpha(\xi)=\underbrace{\big[\mathcal S_0*\cdots*\mathcal S_0\big]}
 
 ## Fields felt by a macroparticle
 - Shape-weighted field (a spatial low-pass filter, which approximates the mean field $\mathbf E^m_{(0)},\mathbf B^m_{(0)}$ when many macroparticles lie within a Debye sphere):
-$$\mathbf E(\boldsymbol r_\ell,t)\equiv\iiint\mathbf E^m(\boldsymbol r_\ell-\boldsymbol r',t)\,\mathcal S_\alpha(\boldsymbol r_\ell-\boldsymbol r')\,d^3r',\qquad \mathbf B\ \text{same}$$
+$$\mathbf E(\boldsymbol r_\ell,t)\equiv\iiint\mathbf E^m(\boldsymbol r_\ell-\boldsymbol r',t)\,\mathcal S_\alpha(\boldsymbol r')\,d^3r',\qquad \mathbf B\ \text{same}$$
+- (thesis eq. 2.86 writes $\mathcal S_\alpha(\boldsymbol r_\ell-\boldsymbol r')$, a typo: $\boldsymbol r'$ scans the particle's cloud, so the shape is evaluated at $\boldsymbol r'$)
 - $\boldsymbol r_\ell$: center of macroparticle $\ell$
 - $\boldsymbol r'$: displacement scanning the particle's volume
 - $\mathcal S_\alpha$: weight, normalized to $\int\mathcal S_\alpha\,d^3r=1$
