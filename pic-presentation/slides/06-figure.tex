@@ -1,17 +1,26 @@
 % Slide 6: figure
 \begin{frame}{From Vlasov to PIC}
 \begin{columns}[T]
-\begin{column}{0.6\textwidth}
+\begin{column}{0.46\textwidth}
 \centering
-\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{kinetic-to-pic.png}
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{kinetic-to-pic.png}
 \end{column}
-\begin{column}{0.38\textwidth}
+\begin{column}{0.52\textwidth}
+\small
 \begin{itemize}
+  \item Schematic, no specific axes: a generic 2D distribution
   \item \textbf{a}: smooth target
   \item \textbf{a$\to$c}: grid sampling (one value per cell)
   \item \textbf{a$\to$b}: macroparticle sampling (noisy)
   \item \textbf{b$\to$d}: weighting onto the grid
 \end{itemize}
+\vspace{0.3em}
+\centering
+% image added manually to ../images/
+\IfFileExists{../images/macroparticles-phase-space.png}{%
+\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{macroparticles-phase-space.png}%
+}{\fbox{\parbox[c][0.2\textheight][c]{0.9\linewidth}{\centering\scriptsize macroparticles-phase-space.png}}}\\[0.2em]
+\scriptsize PIC macroparticles: spread in $x$ by $\mathcal S_\alpha$, a point in $p_x$
 \end{column}
 \end{columns}
 \vspace{0.3em}
