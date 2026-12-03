@@ -1,11 +1,19 @@
 % Slide 7: macroparticles
 \begin{frame}{Macroparticles}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \[f_s(\boldsymbol r,\boldsymbol p,t)\approx\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))\]
 \begin{itemize}
-  \item $w_\ell$: statistical weight, $\mathcal S_\alpha$: shape factor
-  \item Valid in the weak sense (through integrals such as $\rho$, $\mathbf J$)
-  \item One run = one random sample of $f_s$
+  \item $w_\ell$: statistical weight, $\mathcal S_\alpha$: shape factor; momentum stays a delta, only space is spread
+  \item Valid in the weak sense (through integrals such as $\rho$, $\mathbf J$); one run = one random sample of $f_s$
   \item Numerical step, separate from the physical approximation (Vlasov)
-  \item Momentum stays a delta, only space is spread
 \end{itemize}
+\begin{keybox}
+\textbf{Initialization:} choose a density profile $n_s(\boldsymbol r)$ and $N_{\rm ppc}$ macroparticles per cell
+\[w_\ell=\frac{n_s(\boldsymbol r_\ell)\,\Delta V}{N_{\rm ppc}},\qquad \Delta V=\Delta x\,\Delta y\,\Delta z\]
+\begin{itemize}
+  \item $w_\ell$ = number of real particles represented; charge $w_\ell q_s$, mass $w_\ell m_s$ (same $q/m$, same trajectory)
+  \item Positions placed in each cell, momenta drawn from a chosen distribution (e.g.\ Maxwellian with $T(\boldsymbol r)$)
+\end{itemize}
+\end{keybox}
 \end{frame}

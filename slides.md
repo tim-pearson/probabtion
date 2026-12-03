@@ -120,6 +120,10 @@ These are one chain of reasoning, not three independent reasons:
 PIC **samples** the Vlasov distribution with macroparticles:
 $$f_s(\boldsymbol r,\boldsymbol p,t)\approx\sum_\ell w_\ell\,\delta\big(\boldsymbol p-\boldsymbol p_\ell(t)\big)\,\mathcal S_\alpha(\boldsymbol r-\boldsymbol r_\ell(t))$$
 - $w_\ell$: statistical weight (number of real particles represented)
+- Initialization: choose a density profile $n_s(\boldsymbol r)$ and $N_{\rm ppc}$ macroparticles per cell, then
+$$w_\ell=\frac{n_s(\boldsymbol r_\ell)\,\Delta V}{N_{\rm ppc}},\qquad \Delta V=\Delta x\,\Delta y\,\Delta z$$
+  * macroparticle charge $w_\ell q_s$ and mass $w_\ell m_s$: same $q/m$, so the same trajectory as one real particle
+  * positions placed in each cell (regular or random), momenta drawn from a chosen distribution (e.g. Maxwellian with temperature $T(\boldsymbol r)$ and a drift)
 - $\mathcal S_\alpha$: shape factor of order $\alpha$ (finite spatial extent of the macroparticle)
 - momentum stays a delta; only space is spread
 - the sum approximates $f_s$ only in the weak sense (integrated against smooth functions such as $\rho,\mathbf J$)
