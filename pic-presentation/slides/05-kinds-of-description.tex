@@ -1,23 +1,24 @@
 % Slide 5: kinds-of-description
 \begin{frame}{Two different kinds of description}
-\footnotesize
+\small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{0.17\textwidth}p{0.38\textwidth}p{0.38\textwidth}@{}}
+\begin{tabular}{@{}p{0.14\textwidth}p{0.4\textwidth}p{0.4\textwidth}@{}}
  & \textbf{Klimontovich $\mathcal N_s$} & \textbf{Vlasov $f_s$} \\\hline
-Math type & random sum of Dirac deltas (a measure, not a function); equation holds only in the weak sense & smooth, deterministic function on phase space \\
-Represents & exact state of one realization & expected density over the ensemble (correlations dropped) \\
-Field & microscopic $\mathbf E^m$, singular at each charge & smooth mean field $\mathbf E^m_{(0)}$ \\
-Scales & all, down to $n^{-1/3}$ & $\gg n^{-1/3}$: $\lambda_D$, $c/\omega_p$, $1/\omega_p$, laser \\
-Status & exact, but an $N$-body problem & approximate: average + truncation \\
+Math type & sum of Dirac deltas (not a function) & smooth function \\
+Field & microscopic $\mathbf E^m$ & smooth mean field $\mathbf E^m_{(0)}$ \\
+Scales & all, down to $n^{-1/3}$ & $\lambda_D$ and above \\
 \end{tabular}
 \vspace{0.5em}
 \begin{itemize}
-  \item Weak coupling: $b_0\ll n^{-1/3}\ll\lambda_D$ $\Leftrightarrow$ $n_e\lambda_D^3\gg1$ ($b_0$: distance of closest approach)
+  \item Status: Klimontovich is exact but an $N$-body problem; Vlasov is approximate
   \item Not comparable point by point, only through integrals over many particles ($\rho$, $\mathbf J$)
-  \item Klimontovich $\to$ Vlasov: averaging + truncation (previous slide); Vlasov $\to$ PIC: sampling (next slides)
+  \item Klimontovich $\to$ Vlasov: averaging + truncation; Vlasov $\to$ PIC: sampling
 \end{itemize}
 \begin{keybox}
-Same operator, different objects: a sum of deltas in the microscopic field vs a smooth density in the mean field.
-Macroparticles bring back a delta-type object: PIC is Klimontovich for a fictitious plasma of few, large, finite-size particles, which approaches Vlasov as the number of macroparticles grows
+\textbf{Conditions to drop the collision term}
+\begin{itemize}
+  \item Physics: $n_e\lambda_D^3\gg1$ and $\nu_c T_{\rm sim}\ll1$
+  \item Numerics (avoid fake collisions): many macroparticles per Debye sphere, $\Delta x\lesssim\lambda_D$, $\omega_p\Delta t\ll1$
+\end{itemize}
 \end{keybox}
 \end{frame}

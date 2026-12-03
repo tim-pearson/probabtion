@@ -51,6 +51,10 @@ $$\rho=\sum_s q_s\int f_s\,d^3p,\qquad \mathbf J=\sum_s q_s\int \frac{\boldsymbo
 | Scales | all, down to $b_0$ and $n^{-1/3}$ | $\gg n^{-1/3}$: $\lambda_D$, $c/\omega_p$, $1/\omega_p$, laser wavelength |
 | Status | exact, but an $N$-body problem | approximate: average + truncation |
 
+**Conditions to drop the collision term**
+- Physics (set by the plasma): $n_e\lambda_D^3\gg1$, $\nu_cT_{\rm sim}\ll1$, $\lambda_{\rm mfp}\gg L$; if not, use the collision module
+- Numerics (so PIC does not add fake collisions): many macroparticles per Debye sphere $N_D\approx N_{\rm ppc}(\lambda_D/\Delta x)^3$ with $\nu_{\rm num}/\omega_p\sim\ln N_D/N_D$ and $\nu_{\rm num}T_{\rm sim}\ll1$; $\Delta x\lesssim\lambda_D$ (else finite-grid heating); $\omega_p\Delta t\ll1$ (typ. 0.1-0.2); higher-order shapes reduce noise
+
 - **Same differential operator** $\partial_t+\boldsymbol v\cdot\nabla_{\boldsymbol r}+\boldsymbol F\cdot\nabla_{\boldsymbol p}$ in both: the difference is the object it acts on and the field that pushes it
 - Weak coupling: $b_0\ll n^{-1/3}\ll\lambda_D$, equivalent to $n_e\lambda_D^3\gg1$ ($b_0=e^2/4\pi\varepsilon_0k_BT$: distance of closest approach)
 - Macroparticles bring back a delta-type object: a PIC run is a Klimontovich system for a fictitious plasma of few, large, finite-size particles in their own field, which approaches Vlasov as the number of macroparticles per Debye sphere grows; what is left is numerical noise and numerical collisions (thesis p. 50-51)
